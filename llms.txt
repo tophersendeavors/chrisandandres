@@ -1,6 +1,6 @@
 # Plant Based Together
 
-> Chris and Andrés share plant-based recipes, weekly vegan meal plans, and California and Peruvian flavors from their home kitchen.
+> Chris and Andres share plant-based recipes, weekly vegan meal plans, and California and Peruvian flavors from their home kitchen.
 
 ## Public website
 
@@ -8,7 +8,7 @@
 
 ## About the site
 
-Plant Based Together is the current focus of chrisandandres.com. Chris and Andrés create and share plant-based cooking ideas and their experiences exploring California and Peruvian flavors.
+Plant Based Together is the current focus of chrisandandres.com. Chris and Andres create and share plant-based cooking ideas and their experiences exploring California and Peruvian flavors.
 
 The website is currently presented in English. Some food and lifestyle imagery is identified on the site as AI-created visualization.
 
