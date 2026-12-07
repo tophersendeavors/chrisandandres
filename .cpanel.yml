@@ -13,6 +13,7 @@ deployment:
     - /bin/cp sitemap.xml /home/soluykqf/chrisandandres.com/sitemap.xml
     - /bin/cp llms.txt /home/soluykqf/chrisandandres.com/llms.txt
     - /bin/cp newsletter-admin.html /home/soluykqf/chrisandandres.com/newsletter-admin.html
+    - /bin/cp meal-planner.html /home/soluykqf/chrisandandres.com/meal-planner.html
     - /bin/cp unsubscribe.html /home/soluykqf/chrisandandres.com/unsubscribe.html
     - /bin/cp IMG_2807.JPG /home/soluykqf/chrisandandres.com/IMG_2807.JPG
     - /bin/cp eggs-benedict.jpg /home/soluykqf/chrisandandres.com/eggs-benedict.jpg
