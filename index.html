@@ -97,6 +97,173 @@
 .sandwich-story h3{display:block;position:relative;clear:both;margin:24px 0 10px;line-height:1.3}
 .sandwich-story p{position:relative;margin:0 0 10px;line-height:1.62}
 @media(max-width:620px){.recipe-collage{grid-template-columns:1fr}.recipe-collage .collage-main img{aspect-ratio:1.42}.recipe-collage .collage-side{grid-template-columns:1fr;grid-template-rows:auto auto}.recipe-collage .collage-side img{aspect-ratio:auto}.dialog{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(246,249,242,.84))}}
+
+/* Mobile layout refinements */
+@media (max-width: 600px) {
+  html { scroll-padding-top: 18px; }
+  body { overflow-x: hidden; }
+  .wrap { width: 100%; padding-left: 18px; padding-right: 18px; }
+
+  .top {
+    height: auto;
+    min-height: 58px;
+    gap: 8px 10px;
+    padding: 10px 18px 8px;
+    align-items: center;
+    border-bottom: 1px solid rgba(36,77,28,.08);
+  }
+  .brand { gap: 7px; min-width: 0; font-size: 17px; letter-spacing: -.5px; }
+  .brand .leaf { flex: 0 0 auto; font-size: 25px; }
+  .actions { gap: 4px; }
+  .lang { min-width: 42px; min-height: 42px; border-radius: 999px; }
+  nav {
+    order: 3;
+    width: calc(100% + 36px);
+    margin: 0 -18px;
+    padding: 7px 18px 9px;
+    gap: 7px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: 0 0 auto;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: #f3f5ef;
+    font-size: 13px;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  nav a:hover, nav a.active {
+    background: #e8efe2;
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  .hero {
+    --hero-photo-height: clamp(220px, 64vw, 270px);
+    height: auto;
+    min-height: 0;
+    display: block;
+    padding: calc(var(--hero-photo-height) + 8px) 0 30px;
+    background-color: var(--green);
+    background-image:
+      linear-gradient(to bottom, transparent 55%, var(--green) 100%),
+      url('assets/images/hero-couple-clean.jpg');
+    background-size: 100% 100%, auto var(--hero-photo-height);
+    background-position: center top, 64% top;
+    background-repeat: no-repeat;
+  }
+  .hero-wrap { width: 100%; margin: 0; padding: 0 20px; }
+  .hero .copy { width: 100%; max-width: 480px; margin: 0; transform: none; }
+  .hero .eyebrow { font-size: 11px; letter-spacing: .13em; }
+  .hero h1 {
+    max-width: 12ch;
+    margin: 10px 0;
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: .98;
+    text-wrap: balance;
+  }
+  .hero p { max-width: 38ch; margin: 10px 0 16px; font-size: 15px; line-height: 1.45; }
+  .hero .ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .hero .pill {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 14px 18px; }
+  .feature { min-width: 0; justify-content: flex-start; gap: 8px; padding: 11px 9px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcf9; }
+  .feature b { font-size: 13px; line-height: 1.2; }
+  .feature small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.25; }
+
+  .section { padding: 23px 0; }
+  .title-row { align-items: flex-start; gap: 5px; margin-bottom: 12px; }
+  .title-row h2 { font-size: 23px; line-height: 1.1; }
+  .sub { font-size: 13px; line-height: 1.4; }
+  .menu-layout { gap: 15px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .food-card { min-width: 0; border-radius: 13px; }
+  .food-card img { height: auto; aspect-ratio: 1.25; object-fit: cover; }
+  .food-card .info { padding: 10px; }
+  .food-card h3 { font-size: 14px; line-height: 1.25; }
+  .meta { font-size: 11px; }
+  .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .recipe-grid .food-card img { height: auto; aspect-ratio: 1.2; }
+  .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .video-card img { height: auto; aspect-ratio: 1.5; object-fit: cover; }
+  .video-card div { padding: 9px; font-size: 13px; line-height: 1.3; }
+  .lower { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .search { width: 100%; min-height: 44px; }
+  .community { padding: 19px; border-radius: 16px; }
+  .email { gap: 7px; }
+  .email input { min-height: 46px; font-size: 16px; }
+  .email button, .pill, .follow { min-height: 44px; }
+  .week {
+    margin-left: -18px;
+    margin-right: -18px;
+    padding: 8px 18px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .week::-webkit-scrollbar { display: none; }
+  .week button { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
+  .plan-card { min-height: 220px; padding: 21px; border-radius: 16px; }
+  .plan-card h2 { font-size: 31px; }
+  .besties-feature { padding: 20px; border-radius: 17px; }
+  .besties-note { min-height: 135px; padding: 19px; }
+  .product-review { border-radius: 16px; }
+  .product-review img { aspect-ratio: 1.2; }
+  .product-review-copy { padding: 20px; }
+  .tiktok-spotlight { gap: 12px; padding: 15px; }
+  .tiktok-spotlight-cta { min-height: 44px; margin-left: 66px; }
+  .footer { padding: 0 10px; line-height: 1.5; }
+
+  .modal { padding: 8px; align-items: end; }
+  .dialog {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 16px);
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 20px;
+  }
+  .close { position: sticky; top: 0; z-index: 2; }
+  .listrow { min-height: 44px; align-items: center; }
+  .grocery-amount { max-width: 45%; font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .top { padding-left: 14px; padding-right: 14px; }
+  .brand { font-size: 15px; }
+  nav { width: calc(100% + 28px); margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+  .hero-wrap { padding-left: 16px; padding-right: 16px; }
+  .hero .ctas { grid-template-columns: 1fr; }
+  .features { padding-left: 14px; padding-right: 14px; }
+  .feature { padding: 10px 7px; }
+  .feature small { font-size: 10px; }
+  .food-card .info { padding: 8px; }
+  .food-card h3 { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
 </style></head><body><header class="top wrap"><a class="brand" href="#"><span class="leaf">◢</span><span>plant based together.<small style="display:block;letter-spacing:.2em;font-size:10px">CHRIS & ANDRÉS</small></span></a><nav><a class="active" href="#">Home</a><a href="#recipes">Recipes</a><a href="#plans">Meal Plans</a><a href="#videos">Videos</a><a href="#reviews">Product Reviews</a><a href="#story">Our Story</a></nav><div class="actions"><button class="lang" id="en">EN</button><button class="lang" id="es">ES</button><a class="follow" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">♪ Follow</a></div></header>
 <section class="hero"><div class="hero-wrap"><div class="copy"><div class="eyebrow">— CALIFORNIA MEETS PERÚ —</div><h1><span>Two cultures.</span><br><span class="hero-title-accent">One kitchen.</span></h1><p>Join Chris & Andrés as we cook delicious vegan recipes, plan real meals, try new plant-based products and share our life together.</p><div class="ctas"><a class="pill light" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">▶ Watch our latest video</a><a class="pill outline" href="#plans">Explore this week’s menu</a></div></div></div></section>
 <div class="features wrap"><div class="feature"><span class="leaf">♧</span><div><b>100% Vegan</b><small>Delicious plant-based recipes</small></div></div><div class="feature"><span class="leaf">♜</span><div><b>Weekly Meal Plans</b><small>Food, grocery lists & budgets</small></div></div><div class="feature"><span class="leaf">▷</span><div><b>Cooking Videos</b><small>Step-by-step on TikTok & more</small></div></div><div class="feature"><span class="leaf">♡</span><div><b>Our Journey</b><small>Food, travel, culture & life</small></div></div></div>
