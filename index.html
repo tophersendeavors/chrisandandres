@@ -197,6 +197,11 @@
   .sub { font-size: 13px; line-height: 1.4; }
   .menu-layout { gap: 15px; }
   .cards { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  #featured { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  #featured > * { min-width: 0; }
+  #days { width: calc(100% + 36px); margin-left: -18px; margin-right: -18px; padding: 8px 18px 12px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #days::-webkit-scrollbar { display: none; }
+  #days button { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
   .cards > * { min-width: 0; }
   .food-card { min-width: 0; border-radius: 13px; }
   .food-card img { height: auto; aspect-ratio: 1.25; object-fit: cover; }
