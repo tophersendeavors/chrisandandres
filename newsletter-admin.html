@@ -205,8 +205,10 @@
     const response=await fetch(SEND_URL,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body});
     const result=await response.json().catch(()=>({ok:false,error:'Invalid response from the mail workflow'}));
     if(!response.ok||result.ok!==true)throw new Error(result.error||'The mail workflow did not confirm delivery.');
-    await db.from('chrisandandres_newsletter_campaigns').update({status:'sent',sent_count:n,sent_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',campaign.id);
-    await loadCampaigns();$('composeHeading').textContent='Sent campaign';setMsg('campaignMessage','The workflow accepted the send request for '+n+' recipients.');
+    if(Number(result.sent_count)!==n||result.campaign_id!==campaign.id)throw new Error('The workflow did not confirm the expected recipient count for this campaign. It was not marked as sent.');
+    const {error:recordError}=await db.from('chrisandandres_newsletter_campaigns').update({status:'sent',sent_count:Number(result.sent_count),sent_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',campaign.id);
+    if(recordError)throw new Error('Emails were accepted by the workflow, but the campaign history could not be updated: '+recordError.message);
+    await loadCampaigns();$('composeHeading').textContent='Sent campaign';setMsg('campaignMessage','The workflow confirmed '+result.sent_count+' recipient'+(Number(result.sent_count)===1?'':'s')+' for this campaign.');
    }catch(e){setMsg('campaignMessage','Send failed: '+e.message)}
    $('sendCampaign').disabled=false;
  };
