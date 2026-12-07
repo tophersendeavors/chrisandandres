@@ -7,6 +7,11 @@ deployment:
     - 'if [ -d /home/soluykqf/chrisandandres.com/assets/images ]; then /bin/cp -a /home/soluykqf/chrisandandres.com/assets/images /home/soluykqf/deploy-backups/chrisandandres.com/images-$(date +%Y%m%d-%H%M%S); fi'
     - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets
     - /bin/cp index.html /home/soluykqf/chrisandandres.com/index.html
+    - /bin/cp favicon.svg /home/soluykqf/chrisandandres.com/favicon.svg
+    - /bin/cp site.webmanifest /home/soluykqf/chrisandandres.com/site.webmanifest
+    - /bin/cp robots.txt /home/soluykqf/chrisandandres.com/robots.txt
+    - /bin/cp sitemap.xml /home/soluykqf/chrisandandres.com/sitemap.xml
+    - /bin/cp llms.txt /home/soluykqf/chrisandandres.com/llms.txt
     - /bin/cp newsletter-admin.html /home/soluykqf/chrisandandres.com/newsletter-admin.html
     - /bin/cp unsubscribe.html /home/soluykqf/chrisandandres.com/unsubscribe.html
     - /bin/cp IMG_2807.JPG /home/soluykqf/chrisandandres.com/IMG_2807.JPG
