@@ -1,0 +1,15 @@
+---
+deployment:
+  tasks:
+    - /usr/bin/test -d /home/soluykqf/chrisandandres.com
+    - /bin/mkdir -p /home/soluykqf/deploy-backups/chrisandandres.com
+    - 'if [ -f /home/soluykqf/chrisandandres.com/index.html ]; then /bin/cp -p /home/soluykqf/chrisandandres.com/index.html /home/soluykqf/deploy-backups/chrisandandres.com/index-$(date +%Y%m%d-%H%M%S).html; fi'
+    - 'if [ -d /home/soluykqf/chrisandandres.com/assets/images ]; then /bin/cp -a /home/soluykqf/chrisandandres.com/assets/images /home/soluykqf/deploy-backups/chrisandandres.com/images-$(date +%Y%m%d-%H%M%S); fi'
+    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets
+    - /bin/cp index.html /home/soluykqf/chrisandandres.com/index.html
+    - /bin/cp IMG_2807.JPG /home/soluykqf/chrisandandres.com/IMG_2807.JPG
+    - /bin/cp eggs-benedict.jpg /home/soluykqf/chrisandandres.com/eggs-benedict.jpg
+    - /bin/cp chicken-caesar-wraps.jpg /home/soluykqf/chrisandandres.com/chicken-caesar-wraps.jpg
+    - /bin/cp lomo-saltado.jpg /home/soluykqf/chrisandandres.com/lomo-saltado.jpg
+    - /bin/cp chocolate-mousse.jpg /home/soluykqf/chrisandandres.com/chocolate-mousse.jpg
+    - /bin/cp -a assets/images /home/soluykqf/chrisandandres.com/assets/images
