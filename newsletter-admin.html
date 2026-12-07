@@ -113,7 +113,7 @@
    const email=$('email').value.trim().toLowerCase();
    if(email!==OWNER){setMsg('loginMessage','Use the owner email address to continue.');return}
    $('sendCode').disabled=true;setMsg('loginMessage','Sending your one-time code…');
-   const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+   const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:window.location.origin+window.location.pathname}});
    $('sendCode').disabled=false;
    if(error){setMsg('loginMessage',error.message);return}
    $('emailStep').classList.add('hidden');$('codeStep').classList.remove('hidden');$('loginTitle').textContent='Check your inbox.';setMsg('loginMessage','Enter the sign-in code sent to '+email+'.');
