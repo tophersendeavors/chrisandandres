@@ -200,6 +200,14 @@
   #featured { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   #featured > * { min-width: 0; }
   #days { width: calc(100% + 36px); margin-left: -18px; margin-right: -18px; padding: 8px 18px 12px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+
+  main.wrap { width: 100%; max-width: none; padding-left: 18px; padding-right: 18px; }
+  #plans .menu-layout { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  #plans .menu-layout > div { min-width: 0; width: 100%; }
+  #featured { width: 100%; min-width: 0; }
+  #featured .food-card { min-width: 0; width: 100%; }
+  #days { width: calc(100% + 36px); min-width: 0; }
+  #weekly, #recipes, #reviews, #videos, #story { width: auto; max-width: none; }
   #days::-webkit-scrollbar { display: none; }
   #days button { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
   .cards > * { min-width: 0; }
