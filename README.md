@@ -1,5 +1,129 @@
 # Plant Based Together — Chris & Andrés
 
-Dedicated source repository for the Plant Based Together website.
+Source and operating guide for [chrisandandres.com](https://chrisandandres.com/), a static website with Supabase-backed meal planning and newsletter features.
 
-The site is a static HTML page with local image assets. The live site remains on the existing Topher AI hosting path until the custom domain hosting and deployment target are configured.
+## How the site is built
+
+The public site uses plain HTML, CSS, and browser JavaScript. There is no frontend framework, package manager, bundler, or build step. The pages are served from the existing cPanel account; Supabase stores the application data and n8n runs the AI, image, and newsletter automations.
+
+### Main files
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Public homepage, recipes, weekly menu, grocery list, newsletter signup, SEO metadata, and structured data |
+| `meal-planner.html` | Private owner workspace for drafting, editing, approving, illustrating, and publishing meal plans |
+| `newsletter-admin.html` | Private newsletter studio for subscriber management and campaigns |
+| `unsubscribe.html` | Subscriber unsubscribe landing page |
+| `assets/images/` | Site photography and visual assets |
+| `*.jpg`, `IMG_2807.JPG` | Root-level recipe and hero images used by the homepage |
+| `favicon.svg`, `site.webmanifest` | Site icon and install metadata |
+| `robots.txt`, `sitemap.xml`, `llms.txt` | Search crawler, sitemap, and AI discovery files |
+| `.cpanel.yml` | cPanel deployment instructions |
+
+The two private admin pages include `noindex,nofollow` metadata. They still enforce owner authentication in the application; the metadata is not an access-control mechanism.
+
+## Meal planning and publishing
+
+### Draft-to-site flow
+
+1. The owner signs into `meal-planner.html` using a one-time email code from Supabase Auth. The workspace accepts `chris@chrisandandres.com`.
+2. The planner sends the requested week, notes, and the signed-in access token to the active n8n AI Meal Planner workflow. The workflow verifies the owner session and returns a seven-day plan as a draft; it does not publish automatically.
+3. Saving and status changes go through the Supabase Edge Function `chrisandandres-meal-planner`. Its authenticated API supports:
+   - `GET` — list saved plans.
+   - `POST { action: "save_draft", week_start, plan, notes }` — save a new version as a draft.
+   - `POST { action: "approve", id }` — approve a saved plan.
+   - `POST { action: "publish", id }` — publish an approved plan after every meal has an image.
+4. After approval, “Generate meal photos” sends a request for each meal without an image, in sequence. The photo workflow verifies the owner and plan status, builds an image prompt from the meal, generates the image, saves it to Supabase Storage, and writes the public image URL back to the meal. The current image model is `gpt-image-2`.
+5. Publishing updates the saved plan status. The public homepage calls the Supabase RPC `get_chrisandandres_current_meal_plan()`, which returns the most recently published plan by `published_at`. The homepage uses its `week_start` and meal image URLs to display the week, recipes, and photos.
+
+**Operational note:** the planner’s photo button queues all missing photos for the selected plan; it does not offer a per-meal photo retry. Publishing is disabled until all meals have images. A newly published plan replaces the previous one on the public homepage according to publication time.
+
+### Meal-plan data
+
+The `chrisandandres_meal_plans` table stores one row per saved version. Important columns include `week_start`, `status`, `version`, `plan` (JSONB), `generation_notes`, timestamps, `approved_at`, and `published_at`. The JSON plan holds the seven days, meals, ingredients, instructions, grocery list, and generated image URLs.
+
+Direct anonymous and authenticated API access to this table is blocked by row-level security. The owner-only Edge Function uses a server-side service key after verifying the Supabase Auth token and owner email. The public site reads only through the narrowly scoped current-plan RPC.
+
+Generated files are stored in the public Supabase Storage bucket `dp-public-assets`, beneath:
+
+```text
+chris-and-andres/meal-plans/<plan-id>/day-<day-index>-meal-<meal-index>.png
+```
+
+The database stores the corresponding public URL on the meal as `image_url`.
+
+## Newsletter
+
+- The public form in `index.html` sends signups to the n8n `chrisandandres-subscribe` webhook. The workflow records subscribers in the dedicated `chrisandandres_subscribers` table.
+- `newsletter-admin.html` uses Supabase Auth and owner-restricted data policies. Campaign records live in `chrisandandres_newsletter_campaigns`.
+- The owner-authenticated n8n `chrisandandres-newsletter-send` workflow sends campaigns through the configured Resend credential to subscribed recipients. The newsletter studio shows the audience count and asks for confirmation before a send.
+- The unsubscribe flow uses a subscriber-specific token and marks the subscriber unsubscribed. Sending workflows must target subscribed records only.
+
+Subscriber and campaign data are separate from the meal-plan records. Newsletter signup is opt-in; do not import or send to people who have not subscribed.
+
+## Integrations and configuration
+
+| Service | What it does |
+| --- | --- |
+| Supabase project `wvhnfnmndtnkjrhxfqbf` | Auth, Postgres tables, Edge Function, RPC, and public meal-photo storage |
+| n8n | AI meal generation, meal-photo generation, newsletter signup, campaign sending, and unsubscribe workflows |
+| OpenAI credential in n8n | Generates recipe-specific meal photos |
+| Resend credential in n8n | Sends newsletter campaigns |
+| cPanel Git Version Control | Pulls the GitHub repository and runs `.cpanel.yml` to deploy site files |
+
+Active production webhook paths used by the site:
+
+- `/webhook/chrisandandres-meal-plan-ai`
+- `/webhook/chrisandandres-meal-image`
+- `/webhook/chrisandandres-subscribe`
+- `/webhook/chrisandandres-newsletter-send`
+
+The site contains a Supabase **publishable** client key so browser code can use Supabase Auth and the public RPC. Publishable keys are designed for client use and do not replace database policies. Service-role keys, Resend credentials, and other private secrets belong only in Supabase Edge Function secrets or n8n credentials/variables. **Never commit private keys, access tokens, or credentials to this repository.**
+
+### Important owner and URL settings
+
+- Owner email is checked in the meal planner page and again by the server-side Edge Function and n8n owner-verified workflows. If the owner email changes, update and verify each check consistently.
+- CORS and Supabase Auth redirect allowlists must include the production origin `https://chrisandandres.com` (and `www` only if that hostname is actively used).
+- Do not point this project at another site’s Supabase project or subscriber table. The meal plan and newsletter tables are specifically named for Chris & Andrés.
+
+## Local preview
+
+Because the frontend is static, a basic preview can be served from the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`. The public HTML and local assets can be inspected this way. Live Supabase and n8n features still depend on their configured CORS/auth settings and should be verified on the production origin.
+
+There is no `npm install` or frontend build command.
+
+## Deploying to chrisandandres.com
+
+The GitHub default branch is `main`. A GitHub commit alone does **not** run the cPanel deployment.
+
+1. Commit and push reviewed website changes to `main`.
+2. In cPanel, open **Git™ Version Control** and the repository at `/home/soluykqf/repositories/chrisandandres`.
+3. Choose **Update from Remote** to pull the current `main` branch.
+4. Confirm the HEAD commit is the intended commit.
+5. Choose **Deploy HEAD Commit**. The tasks in `.cpanel.yml` back up the current homepage/assets and copy the site files into `/home/soluykqf/chrisandandres.com`.
+6. Open the live page with a fresh reload and verify the changed content and any relevant dynamic feature.
+
+The deployment script copies files into the domain document root; it does not deploy Supabase schema/functions or n8n workflows. Those backend components are managed in their respective services.
+
+## Backend change management
+
+This repository contains the browser-side source and cPanel deployment script. Supabase Edge Function source/schema policies and n8n workflow definitions/credentials are managed in Supabase and n8n, respectively; they are not bundled as a reproducible infrastructure project in this repository. When changing backend behavior, document and deploy that backend change in its service as well as updating any affected site code. Keep secrets out of GitHub.
+
+## Troubleshooting
+
+- **Planner login does not arrive:** confirm Supabase email OTP delivery and the Auth redirect URL for `meal-planner.html`.
+- **AI generation fails:** check the active n8n meal-planner execution, the configured AI credential, and its owner-token verification.
+- **Photo generation fails:** check the n8n photo execution, supported image model, storage upload, and plan status. The plan must be approved before photo generation.
+- **The homepage shows the previous menu:** confirm the intended plan status is `published`, that `published_at` was updated, and that the public RPC returns that plan. Reload the homepage after the RPC response.
+- **A website edit is missing:** confirm the cPanel repository was updated from remote and the intended HEAD commit was deployed.
+- **Newsletter count or sends look wrong:** check the dedicated subscriber table, confirm only `subscribed` rows are included, and inspect the n8n execution. Do not send a campaign until the audience and confirmation screen are correct.
+
+## Privacy and food notes
+
+Meal plans and subscriber records are separate datasets. Owner-only pages are not public admin APIs; server-side operations verify the owner. AI-generated recipe suggestions and images should be reviewed before publication. Besties references are inspiration and do not verify inventory or current prices; check product labels to confirm packaged items are vegan.
