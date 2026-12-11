@@ -281,7 +281,20 @@
 
 .plan-card.plan-visual{position:relative;min-height:420px;overflow:hidden;padding:0;background:#244d1c;color:#fff}.plan-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}.plan-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,33,11,.08) 5%,rgba(13,33,11,.3) 38%,rgba(13,33,11,.92) 100%)}.plan-visual>div{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:end;min-height:420px;padding:25px;color:#fff}.plan-visual h2{font-size:34px;line-height:1.04;letter-spacing:-.04em;margin:12px 0}.plan-visual p{color:#f4f7f1;line-height:1.5}.plan-visual .eyebrow{color:#dcebd2}.plan-visual .pill{align-self:flex-start}
 @media(max-width:600px){.plan-card.plan-visual,.plan-visual>div{min-height:310px}.plan-visual>div{padding:21px}.plan-visual h2{font-size:29px}}
-</style></head><body><header class="top wrap"><a class="brand" href="#"><span class="leaf">◢</span><span>plant based together.<small style="display:block;letter-spacing:.2em;font-size:10px">CHRIS & ANDRÉS</small></span></a><nav><a class="active" href="#">Home</a><a href="#recipes">Recipes</a><a href="#plans">Meal Plans</a><a href="#videos">Videos</a><a href="#reviews">Product Reviews</a><a href="#story">Our Story</a></nav><div class="actions"><button class="lang" id="en">EN</button><button class="lang" id="es">ES</button><a class="follow" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">♪ Follow</a></div></header>
+</style><style>
+/* First-visit website intro */
+.intro-overlay{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:clamp(16px,4vw,48px);background:rgba(15,22,14,.94);color:#fff}
+.intro-overlay.open{display:grid}
+.intro-panel{width:min(1100px,100%);max-height:92vh;display:flex;flex-direction:column;gap:14px}
+.intro-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.intro-top strong{font-size:clamp(18px,2.2vw,26px);letter-spacing:-.03em}
+.intro-skip,.intro-replay{border-radius:999px;padding:11px 17px;background:#fff;color:var(--green);font-weight:750}
+.intro-video{display:block;width:100%;max-height:76vh;aspect-ratio:16/9;object-fit:contain;background:#080a08;border-radius:18px;box-shadow:0 18px 70px #0008}
+.intro-caption{margin:0;color:#e4eadf;font-size:14px;line-height:1.5}
+body.intro-open{overflow:hidden}
+footer .intro-replay{display:inline-flex;margin-left:14px;padding:8px 13px;font-size:13px}
+@media(max-width:600px){.intro-overlay{padding:14px}.intro-panel{gap:11px}.intro-video{aspect-ratio:9/16;max-height:72vh;border-radius:13px}.intro-caption{font-size:13px}footer .intro-replay{margin:10px 0 0}}
+</style></head><body><div class="intro-overlay" id="introOverlay" aria-hidden="true"><section class="intro-panel" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="intro-top"><strong id="introTitle">Welcome to Plant Based Together</strong><button class="intro-skip" id="introSkip" type="button">Skip intro</button></div><video class="intro-video" id="websiteIntroVideo" controls playsinline muted preload="metadata" aria-label="Chris and Andrés introduce Plant Based Together"><source src="https://chrisandandres.com/assets/videos/Web-Intro.mp4" type="video/mp4">Your browser does not support the video element.</video><p class="intro-caption">A quick hello from Chris & Andrés. The video starts muted; use the video controls to turn sound on.</p></section></div><header class="top wrap"><a class="brand" href="#"><span class="leaf">◢</span><span>plant based together.<small style="display:block;letter-spacing:.2em;font-size:10px">CHRIS & ANDRÉS</small></span></a><nav><a class="active" href="#">Home</a><a href="#recipes">Recipes</a><a href="#plans">Meal Plans</a><a href="#videos">Videos</a><a href="#reviews">Product Reviews</a><a href="#story">Our Story</a></nav><div class="actions"><button class="lang" id="en">EN</button><button class="lang" id="es">ES</button><a class="follow" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">♪ Follow</a></div></header>
 <section class="hero"><div class="hero-wrap"><div class="copy"><div class="eyebrow">— CALIFORNIA MEETS PERÚ —</div><h1><span>Two cultures.</span><br><span class="hero-title-accent">One kitchen.</span></h1><p>Join Chris & Andrés as we cook delicious vegan recipes, plan real meals, try new plant-based products and share our life together.</p><div class="ctas"><a class="pill light" href="https://www.tiktok.com/@chrisandandres/video/7717485520581905695" target="_blank" rel="noopener noreferrer">▶ Watch our latest video</a><a class="pill outline" href="#plans">Explore this week’s menu</a></div></div></div></section>
 <div class="features wrap"><div class="feature"><span class="leaf">♧</span><div><b>100% Vegan</b><small>Delicious plant-based recipes</small></div></div><div class="feature"><span class="leaf">♜</span><div><b>Weekly Meal Plans</b><small>Food, grocery lists & budgets</small></div></div><div class="feature"><span class="leaf">▷</span><div><b>Cooking Videos</b><small>Step-by-step on TikTok & more</small></div></div><div class="feature"><span class="leaf">♡</span><div><b>Our Journey</b><small>Food, travel, culture & life</small></div></div></div>
 <main class="wrap"><section id="plans" class="section"><div class="menu-layout"><div><div class="title-row"><div><h2>This Week’s Menu</h2><p class="sub">December 19–25 · The Christmas Edition · Vegan · Serves two</p></div><a href="#weekly">View full meal plan →</a></div><div class="cards" id="featured"></div></div><aside class="plan-card plan-visual"><img src="assets/images/yo-egg-breakfast-sandwich-kitchen.png" alt="A golden plant-based breakfast sandwich from our kitchen" loading="lazy"><div><span class="eyebrow">MADE FOR REAL LIFE</span><h2>A week of meals, ready to enjoy.</h2><p>Recipes, grocery list and a practical plan for two—built around the foods we love.</p><a class="pill light" href="#weekly">Explore the weekly menu →</a></div></aside></div></section>
@@ -304,7 +317,7 @@
 <section id="recipes" class="section"><div class="title-row"><div><h2>Recipe Library</h2><p class="sub">Search our plant-based kitchen.</p></div><input class="search" id="search" placeholder="Search recipes…"></div><div class="recipe-grid" id="recipesGrid"></div></section>
 <section class="lower section"><div id="reviews"><h2>Product Reviews</h2><p class="sub">Vegan products we’ve tried and our honest notes from the kitchen.</p><article class="product-review"><img src="assets/images/yo-egg-sunny-one-kitchen.png" alt="Two plant-based sunny-side-up eggs with golden yolks, styled in a bright modern kitchen" loading="lazy"><div class="product-review-copy"><span class="badge">OUR KITCHEN FIND</span><h3>Yo Egg — The Sunny One</h3><p>We tried this sunny-side-up vegan egg from Besties. The yolk looked remarkably close to a real egg, and the soft, golden center made it a standout for us.</p><p class="review-note">A personal note from Chris & Andrés. No paid partnership or commission.</p><a class="pill" href="https://bestiesveganparadise.com/products/yo-egg-the-sunny-one" target="_blank" rel="noopener noreferrer">See it at Besties ↗</a></div></article></div><div class="community"><h2>Join Our Community</h2><p>Weekly menus, new recipes, behind-the-scenes videos and vegan product finds.</p><form class="email" id="newsletterForm"><label class="visually-hidden" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" name="email" required autocomplete="email" placeholder="Your email"><button class="pill" type="submit">Subscribe</button></form><p class="newsletter-note">By subscribing, you agree to receive occasional emails from Chris & Andrés. Unsubscribe anytime.</p><p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p><p><a href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">♪ Follow @chrisandandres on TikTok →</a></p></div></section>
 <section id="story" class="section"><div class="story"><h2>Two Cultures. One Table.</h2><p>We’re Chris and Andrés, sharing plant-based cooking, California and Peruvian flavors, and the little moments that make a life together.</p></div></section>
-</main><footer>Plant Based Together · Chris & Andrés · <a href="mailto:chris@chrisandandres.com">chris@chrisandandres.com</a><span style="margin-left:14px"><a href="/meal-planner.html" rel="nofollow">Private Meal Planner</a></span><span style="float:right">California meets Perú</span></footer>
+</main><footer>Plant Based Together · Chris & Andrés · <a href="mailto:chris@chrisandandres.com">chris@chrisandandres.com</a><span style="margin-left:14px"><a href="/meal-planner.html" rel="nofollow">Private Meal Planner</a></span><span style="float:right">California meets Perú</span><button class="intro-replay" id="introReplay" type="button">Watch our introduction</button></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">Close</button><div id="modalBody"></div></div></div>
 <script>
 const recipes=[
@@ -401,4 +414,23 @@ newsletterForm.addEventListener('submit',async event=>{
     submitButton.disabled=false;
   }
 });
+
+
+// Show the welcome video once per browser; keep a replay option in the footer.
+(()=>{
+ const overlay=document.getElementById('introOverlay');
+ const video=document.getElementById('websiteIntroVideo');
+ const skip=document.getElementById('introSkip');
+ const replay=document.getElementById('introReplay');
+ const storageKey='pbtWebsiteIntroSeenV1';
+ const wasSeen=()=>{try{return localStorage.getItem(storageKey)==='true'}catch(error){return false}};
+ const markSeen=()=>{try{localStorage.setItem(storageKey,'true')}catch(error){}};
+ const closeIntro=()=>{if(!overlay.classList.contains('open'))return;markSeen();overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('intro-open');video.pause()};
+ const openIntro=()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('intro-open');video.currentTime=0;video.muted=true;skip.focus();const playAttempt=video.play();if(playAttempt&&typeof playAttempt.catch==='function')playAttempt.catch(()=>{});};
+ skip.addEventListener('click',closeIntro);
+ replay.addEventListener('click',openIntro);
+ video.addEventListener('ended',closeIntro);
+ overlay.addEventListener('keydown',event=>{if(event.key==='Escape')closeIntro()});
+ if(!wasSeen())openIntro();
+})();
 </script></body></html>
