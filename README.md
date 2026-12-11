@@ -127,3 +127,31 @@ This repository contains the browser-side source and cPanel deployment script. S
 ## Privacy and food notes
 
 Meal plans and subscriber records are separate datasets. Owner-only pages are not public admin APIs; server-side operations verify the owner. AI-generated recipe suggestions and images should be reviewed before publication. Besties references are inspiration and do not verify inventory or current prices; check product labels to confirm packaged items are vegan.
+
+## Shop Our Favorites
+
+The curated shopping page is `/shop/`; the owner console is `/shop/admin.html` (noindex). Both are plain HTML/CSS/JavaScript and use the existing Supabase project `wvhnfnmndtnkjrhxfqbf`; product edits publish directly from Supabase without a GitHub deployment. The homepage shows up to four featured products and links to the shop.
+
+### Tables and permissions
+
+- `chrisandandres_shop_categories`: seven starter categories and category display order/active status.
+- `chrisandandres_shop_products`: names, descriptions, retailer URLs, images, optional price, featured/sponsored/vegan flags, and optional Chris/Andrés pick notes. The catalog starts empty; no products, prices, claims or affiliate IDs are seeded.
+- `chrisandandres_shop_clicks`: timestamped outbound clicks with product/category/retailer. This is click analytics only and does not represent purchase or commission data.
+- Supabase Storage bucket `chrisandandres-shop`: public product photos; authenticated upload/update/delete is restricted by RLS to `chris@chrisandandres.com`.
+
+A one-time email code authenticates the shop admin. Table RLS permits public reads only for active categories and published products; mutations and analytics reads are owner-only. Public clients can record a click only for a published product. All product links are stored as full HTTPS URLs, so affiliate parameters from different programs are preserved. Do not invent affiliate IDs. Add Amazon’s required disclosure before publishing any Amazon links. Product prices are optional; use them only when current and allowed by the retailer.
+
+### Adding and publishing products
+
+1. Open `https://chrisandandres.com/shop/admin.html` and sign in as the site owner.
+2. Use Products to enter the retailer’s product URL, brand, description, retailer, category and descriptive image alt text. Upload a licensed/authorized image or use an authorized image URL.
+3. Add a personal note only after Chris or Andrés approves it. Select Vegan verified only after checking the product and its current packaging. Mark sponsored items clearly.
+4. Save as a draft to preview, then publish when the listing is approved. Product changes appear on the live site immediately. Category changes are managed from Categories; outbound stats are in Click analytics and can be filtered by date.
+
+### Affiliate policy
+
+The system accepts links from Amazon Associates, individual brands, retailers, travel partners and local businesses; it does not implement checkout. The buyer leaves for the retailer to purchase. Prices remain blank by default. Do not call click totals sales, commissions or revenue unless transaction reports verify them.
+
+### Migration
+
+The schema and RLS setup are recorded in `supabase/migrations/20261211_create_chrisandandres_shop.sql`. It was applied to the existing project without touching the unrelated `fit_*` commerce tables.
