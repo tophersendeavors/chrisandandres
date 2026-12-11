@@ -6,6 +6,7 @@ deployment:
     - 'if [ -f /home/soluykqf/chrisandandres.com/index.html ]; then /bin/cp -p /home/soluykqf/chrisandandres.com/index.html /home/soluykqf/deploy-backups/chrisandandres.com/index-$(date +%Y%m%d-%H%M%S).html; fi'
     - 'if [ -d /home/soluykqf/chrisandandres.com/assets/images ]; then /bin/cp -a /home/soluykqf/chrisandandres.com/assets/images /home/soluykqf/deploy-backups/chrisandandres.com/images-$(date +%Y%m%d-%H%M%S); fi'
     - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets
+    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/shop
     - /bin/cp index.html /home/soluykqf/chrisandandres.com/index.html
     - /bin/cp favicon.svg /home/soluykqf/chrisandandres.com/favicon.svg
     - /bin/cp site.webmanifest /home/soluykqf/chrisandandres.com/site.webmanifest
@@ -15,6 +16,8 @@ deployment:
     - /bin/cp newsletter-admin.html /home/soluykqf/chrisandandres.com/newsletter-admin.html
     - /bin/cp meal-planner.html /home/soluykqf/chrisandandres.com/meal-planner.html
     - /bin/cp unsubscribe.html /home/soluykqf/chrisandandres.com/unsubscribe.html
+    - /bin/cp shop/index.html /home/soluykqf/chrisandandres.com/shop/index.html
+    - /bin/cp shop/admin.html /home/soluykqf/chrisandandres.com/shop/admin.html
     - /bin/cp IMG_2807.JPG /home/soluykqf/chrisandandres.com/IMG_2807.JPG
     - /bin/cp eggs-benedict.jpg /home/soluykqf/chrisandandres.com/eggs-benedict.jpg
     - /bin/cp chicken-caesar-wraps.jpg /home/soluykqf/chrisandandres.com/chicken-caesar-wraps.jpg
