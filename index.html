@@ -281,6 +281,23 @@
 
 .plan-card.plan-visual{position:relative;min-height:420px;overflow:hidden;padding:0;background:#244d1c;color:#fff}.plan-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}.plan-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,33,11,.08) 5%,rgba(13,33,11,.3) 38%,rgba(13,33,11,.92) 100%)}.plan-visual>div{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:end;min-height:420px;padding:25px;color:#fff}.plan-visual h2{font-size:34px;line-height:1.04;letter-spacing:-.04em;margin:12px 0}.plan-visual p{color:#f4f7f1;line-height:1.5}.plan-visual .eyebrow{color:#dcebd2}.plan-visual .pill{align-self:flex-start}
 @media(max-width:600px){.plan-card.plan-visual,.plan-visual>div{min-height:310px}.plan-visual>div{padding:21px}.plan-visual h2{font-size:29px}}
+
+/* Burger of the Week: a signature editorial feature below the preserved hero. */
+.burger-week{background:#f0ede3;padding:clamp(30px,5vw,72px) 5vw;color:#263a22}
+.burger-week-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(26px,5vw,76px)}
+.burger-copy{padding:clamp(8px,2vw,26px) 0}
+.burger-kicker{margin:0;color:#667349;font-size:12px;font-weight:800;letter-spacing:.2em}
+.burger-date{margin:14px 0 0;color:#777566;font-size:14px}
+.burger-copy h2{max-width:10ch;margin:12px 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,6vw,82px);font-weight:500;letter-spacing:-.055em;line-height:.94}
+.burger-intro{max-width:34ch;color:#64675d;font-size:17px;line-height:1.55}
+.burger-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+.burger-button{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:999px;background:#314b2b;color:#fff;font-weight:700}
+.burger-secondary{color:#314b2b;font-weight:700}
+.burger-art{position:relative;margin:0;min-width:0}
+.burger-art img{display:block;width:100%;max-height:620px;aspect-ratio:1.38;object-fit:cover;border-radius:4px}
+.burger-art figcaption{padding-top:9px;color:#777566;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.burger-week{padding:28px 18px 34px}.burger-week-inner{grid-template-columns:1fr;gap:16px}.burger-copy{padding:8px 0 0}.burger-copy h2{max-width:12ch;font-size:clamp(44px,12vw,64px)}.burger-intro{font-size:15px}.burger-actions{gap:14px;margin-top:20px}.burger-art img{aspect-ratio:1.1;max-height:none}.burger-art figcaption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.burger-button{transition:none}}
 </style><style>
 /* First-visit website intro */
 .intro-overlay{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:clamp(16px,4vw,48px);background:rgba(15,22,14,.94);color:#fff}
@@ -296,6 +313,24 @@ footer .intro-replay{display:inline-flex;margin-left:14px;padding:8px 13px;font-
 @media(max-width:600px){.intro-overlay{padding:14px}.intro-panel{gap:11px}.intro-video{aspect-ratio:9/16;max-height:72vh;border-radius:13px}.intro-caption{font-size:13px}footer .intro-replay{margin:10px 0 0}}
 </style></head><body><div class="intro-overlay" id="introOverlay" aria-hidden="true"><section class="intro-panel" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="intro-top"><strong id="introTitle">Welcome to Plant Based Together</strong><button class="intro-skip" id="introSkip" type="button" aria-label="Close intro" title="Close intro">×</button></div><video class="intro-video" id="websiteIntroVideo" controls playsinline muted preload="metadata" aria-label="Chris and Andrés introduce Plant Based Together"><source src="https://chrisandandres.com/assets/videos/Web-Intro.mp4" type="video/mp4">Your browser does not support the video element.</video><p class="intro-caption">A quick hello from Chris & Andrés. The video starts muted; use the video controls to turn sound on.</p></section></div><header class="top wrap"><a class="brand" href="#"><span class="leaf">◢</span><span>plant based together.<small style="display:block;letter-spacing:.2em;font-size:10px">CHRIS & ANDRÉS</small></span></a><nav><a class="active" href="#">Home</a><a href="#recipes">Recipes</a><a href="#plans">Meal Plans</a><a href="#videos">Videos</a><a href="/shop/">Shop Our Favorites</a><a href="#reviews">Product Reviews</a><a href="#story">Our Story</a></nav><div class="actions"><button class="lang" id="en">EN</button><button class="lang" id="es">ES</button><a class="follow" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">♪ Follow</a></div></header>
 <section class="hero"><div class="hero-wrap"><div class="copy"><div class="eyebrow">— CALIFORNIA MEETS PERÚ —</div><h1><span>Two cultures.</span><br><span class="hero-title-accent">One kitchen.</span></h1><p>Join Chris & Andrés as we cook delicious vegan recipes, plan real meals, try new plant-based products and share our life together.</p><div class="ctas"><a class="pill light" href="https://www.tiktok.com/@chrisandandres/video/7717485520581905695" target="_blank" rel="noopener noreferrer">▶ Watch our latest video</a><a class="pill outline" href="#plans">Explore this week’s menu</a></div></div></div></section>
+<section class="burger-week" id="burger-of-the-week" aria-labelledby="burgerWeekTitle">
+  <div class="burger-week-inner">
+    <div class="burger-copy">
+      <p class="burger-kicker">THE BURGER OF THE WEEK</p>
+      <p class="burger-date"><time id="burgerWeekDate">This week</time></p>
+      <h2 id="burgerWeekTitle">The Pacific Gold Double</h2>
+      <p class="burger-intro">A weekly spotlight from our plant-based kitchen.</p>
+      <div class="burger-actions">
+        <a class="burger-button" href="#recipes">Browse our recipes <span aria-hidden="true">↗</span></a>
+        <a class="burger-secondary" href="#weekly">Explore this week’s menu <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="burger-art">
+      <img src="assets/images/pacific-gold-double.webp" alt="Pacific Gold Double, this week’s featured burger" loading="eager" fetchpriority="high">
+      <figcaption>Plant Based Together · California meets Perú</figcaption>
+    </figure>
+  </div>
+</section>
 <div class="features wrap"><div class="feature"><span class="leaf">♧</span><div><b>100% Vegan</b><small>Delicious plant-based recipes</small></div></div><div class="feature"><span class="leaf">♜</span><div><b>Weekly Meal Plans</b><small>Food, grocery lists & budgets</small></div></div><div class="feature"><span class="leaf">▷</span><div><b>Cooking Videos</b><small>Step-by-step on TikTok & more</small></div></div><div class="feature"><span class="leaf">♡</span><div><b>Our Journey</b><small>Food, travel, culture & life</small></div></div></div>
 <main class="wrap"><section id="plans" class="section"><div class="menu-layout"><div><div class="title-row"><div><h2>This Week’s Menu</h2><p class="sub">December 19–25 · The Christmas Edition · Vegan · Serves two</p></div><a href="#weekly">View full meal plan →</a></div><div class="cards" id="featured"></div></div><aside class="plan-card plan-visual"><img src="assets/images/yo-egg-breakfast-sandwich-kitchen.png" alt="A golden plant-based breakfast sandwich from our kitchen" loading="lazy"><div><span class="eyebrow">MADE FOR REAL LIFE</span><h2>A week of meals, ready to enjoy.</h2><p>Recipes, grocery list and a practical plan for two—built around the foods we love.</p><a class="pill light" href="#weekly">Explore the weekly menu →</a></div></aside></div></section>
 <section id="besties" class="section">
@@ -431,4 +466,7 @@ newsletterForm.addEventListener('submit',async event=>{
   overlay.addEventListener('keydown',event=>{if(event.key==='Escape')closeIntro()});
  openIntro();
 })();
+
+// Keep the Burger of the Week date aligned to the current Monday–Sunday week.
+(()=>{const el=document.getElementById('burgerWeekDate');if(!el)return;const start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-((start.getDay()+6)%7));const end=new Date(start);end.setDate(start.getDate()+6);const fmt=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'});const year=new Intl.DateTimeFormat('en-US',{year:'numeric'});el.dateTime=start.toISOString().slice(0,10);el.textContent=fmt.format(start)+'–'+fmt.format(end)+', '+year.format(end)})();
 </script></body></html>
