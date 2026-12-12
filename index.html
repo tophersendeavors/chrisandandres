@@ -298,6 +298,19 @@
 .burger-art figcaption{padding-top:9px;color:#777566;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.burger-week{padding:28px 18px 34px}.burger-week-inner{grid-template-columns:1fr;gap:16px}.burger-copy{padding:8px 0 0}.burger-copy h2{max-width:12ch;font-size:clamp(44px,12vw,64px)}.burger-intro{font-size:15px}.burger-actions{gap:14px;margin-top:20px}.burger-art img{aspect-ratio:1.1;max-height:none}.burger-art figcaption{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.burger-button{transition:none}}
+
+/* Keep the navigation on one line and extend its white surface edge to edge. */
+header.top.wrap{width:100%;max-width:none;padding-inline:clamp(16px,5vw,72px);background:#fff}
+header.top .brand{font-size:19px;white-space:nowrap;flex:0 0 auto}
+header.top nav{gap:clamp(10px,1.2vw,18px);font-size:13px;white-space:nowrap;flex:0 1 auto}
+header.top nav a{white-space:nowrap;display:inline-flex}
+@media(max-width:760px){
+ header.top.wrap{padding-inline:18px}
+ header.top nav{gap:7px}
+ header.top nav a,header.top nav a:hover,header.top nav a.active{background:transparent}
+ header.top nav a{padding-inline:10px;font-size:13px}
+}
+
 </style><style>
 /* First-visit website intro */
 .intro-overlay{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:clamp(16px,4vw,48px);background:rgba(15,22,14,.94);color:#fff}
