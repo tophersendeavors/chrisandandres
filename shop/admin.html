@@ -50,7 +50,7 @@ $('refreshStats').onclick=loadStats;
 
 let amazonState=null,amazonRecipes=[];
 const escAmazon=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function amazonCall(body){const{data,error}=await db.functions.invoke('chrisandandres-amazon-products',{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data}
+async function amazonCall(body){const{data,error}=await db.functions.invoke('chrisandandres-amazon-products',{body});if(error){let detail=error.message;try{const payload=await error.context.json();detail=payload.error||payload.message||detail}catch{}throw new Error(detail)}if(data?.error)throw new Error(data.error);return data}
 async function populateAmazonRecipes(){
  amazonRecipes=[{type:'homepage',key:'eggs',title:'Eggs Benedict'},{type:'homepage',key:'wraps',title:'Chicken Caesar Wraps'},{type:'homepage',key:'lomo',title:'Peruvian Lomo Saltado'},{type:'homepage',key:'mousse',title:'Chocolate Mousse'}];
  const [plans,burgers]=await Promise.all([db.from('chrisandandres_meal_plans').select('week_start,plan').eq('status','published'),db.from('chrisandandres_burgers').select('id,burger_name').eq('status','published').eq('recipe_published',true)]);
