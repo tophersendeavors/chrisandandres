@@ -367,11 +367,60 @@ footer{max-width:1320px;margin:0 auto;padding:26px clamp(22px,4vw,64px)}#homeSho
 }
 @media(min-width:761px) and (max-width:1040px){.burger-week-inner{grid-template-columns:1fr 1fr;gap:30px}.life-intro{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Editorial rhythm: full-bleed alternating paper, olive, and botanical bands. */
+body{overflow-x:clip}
+.editorial-home>.section{position:relative;isolation:isolate;--section-bg:var(--paper);--section-ink:#24251f}
+.editorial-home>.section::before{content:"";position:absolute;z-index:-1;inset-block:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--section-bg)}
+.editorial-home>.weekly-feature{--section-bg:#343d2c;--section-ink:#f8f6ef}
+.editorial-home>.recipe-discovery{--section-bg:#eeece2}
+.editorial-home>.shop-editorial{--section-bg:#343d2c;--section-ink:#f8f6ef}
+.editorial-home>.besties-editorial{--section-bg:#f8f6ef}
+.editorial-home>.life-editorial{--section-bg:#343d2c;--section-ink:#f8f6ef}
+.editorial-home>.tiktok-editorial{--section-bg:#e8ebe0;--section-ink:#24251f}
+.editorial-home>.newsletter-editorial{--section-bg:#343d2c;--section-ink:#f8f6ef}
+#plans .section-heading h2,#shop-favorites .section-heading h2,#plans .section-deck,#shop-favorites .section-deck{color:#f8f6ef}
+#plans .eyebrow,#shop-favorites .eyebrow{color:#c2cc9b}
+#plans .week-meta,#plans .sub,#plans .meal-details summary,#plans .meal-interactions .title-row h3{color:#e2e1d5}
+#plans .meal-details{border-color:rgba(248,246,239,.24)}
+#plans .weekly-cards .food-card h3{color:#f8f6ef}
+#plans .weekly-cards .food-card .badge{background:#505b43;color:#e7ebd8}
+#plans .weekly-cards .food-card .info button{color:#d0d8b0!important}
+#plans .weekly-cta,#shop-favorites>.primary-link{background:#c2cc9b;color:#273020}
+#shop-favorites .shop-preview{color:#e2e1d5}
+#besties .besties-feature{background:transparent;padding-inline:0}
+#story .life-heading{max-width:820px;margin:0 auto 38px;text-align:center}
+#story .life-heading h2{font-size:clamp(38px,5vw,60px);line-height:1.02;letter-spacing:-.05em;color:#f8f6ef;margin:8px 0 16px}
+#story .life-heading .eyebrow{color:#c2cc9b}
+#story .life-heading>p:last-child{max-width:60ch;margin:0 auto;color:#e4e3d8;font-size:18px;line-height:1.65}
+#story .life-portrait{max-width:1080px;margin:0 auto}
+#story .life-portrait img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:20px}
+#videos .section-heading h2{color:#343d2c}
+#videos .section-heading .eyebrow{color:#667349}
+#videos .section-deck{color:#626357}
+.tiktok-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,30px);max-width:1080px;margin:0 auto 34px;align-items:start}
+.tiktok-card{min-width:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.tiktok-card iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:transparent;overflow:hidden}
+.tiktok-card figcaption{padding:15px 3px 0;color:#343d2c}
+.tiktok-card figcaption>span{color:#77834f;font-size:11px;letter-spacing:.15em;font-weight:750}
+.tiktok-card figcaption p{min-height:3.1em;margin:7px 0 8px;color:#343d2c;font-size:15px;line-height:1.45}
+.tiktok-card figcaption a{color:#667349;font-size:13px;font-weight:700}
+#videos .life-follow{color:#343d2c}
+#newsletter.newsletter-editorial{background:transparent;border-radius:0;color:#f8f6ef}
+@media(max-width:760px){
+ #story .life-heading{margin-bottom:26px}
+ #story .life-heading>p:last-child{font-size:16px}
+ #story .life-portrait img{border-radius:15px}
+ .tiktok-grid{grid-template-columns:1fr;max-width:420px;gap:30px}
+ .tiktok-card iframe{aspect-ratio:9/16;border-radius:16px}
+ .tiktok-card figcaption p{min-height:0}
+ #plans .weekly-cta,#shop-favorites>.primary-link{width:100%}
+}
 </style></head><body><div class="intro-overlay" id="introOverlay" aria-hidden="true"><section class="intro-panel" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="intro-top"><strong id="introTitle">Welcome to Plant Based Together</strong><button class="intro-skip" id="introSkip" type="button" aria-label="Close intro" title="Close intro">×</button></div><video class="intro-video" id="websiteIntroVideo" controls playsinline muted preload="metadata" aria-label="Chris and Andrés introduce Plant Based Together"><source src="https://chrisandandres.com/assets/videos/Web-Intro.mp4" type="video/mp4">Your browser does not support the video element.</video><p class="intro-caption">A quick hello from Chris & Andrés. The video starts muted; use the video controls to turn sound on.</p></section></div><header class="top wrap"><a class="brand" href="#"><span class="leaf">◢</span><span>plant based together.<small style="display:block;letter-spacing:.2em;font-size:10px">CHRIS & ANDRÉS</small></span></a><nav><a class="active" href="#">Home</a><a href="#recipes">Recipes</a><a href="#plans">Meal Plans</a><a href="#videos">Videos</a><a href="/shop/">Shop Our Favorites</a><a href="#reviews">Product Reviews</a><a href="#story">Our Story</a></nav><div class="actions"><button class="lang" id="en">EN</button><button class="lang" id="es">ES</button><a class="follow" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">♪ Follow</a></div></header>
 <section class="hero" id="hero"><div class="hero-wrap"><div class="copy"><div class="eyebrow">— CALIFORNIA MEETS PERÚ —</div><h1><span>Two cultures.</span><br><span class="hero-title-accent">One kitchen.</span></h1><p>Join Chris & Andrés as we cook delicious vegan recipes, plan real meals, try new plant-based products and share our life together.</p><div class="ctas"><a class="pill light" href="https://www.tiktok.com/@chrisandandres/video/7717485520581905695" target="_blank" rel="noopener noreferrer">▶ Watch our latest video</a><a class="pill outline" href="#plans">Explore this week’s menu</a></div></div></div></section>
 <section class="burger-week" id="burger-of-the-week" aria-labelledby="burgerWeekTitle">
   <div class="burger-week-inner editorial-shell">
-    <figure class="burger-art"><img id="burgerWeekArt" src="assets/images/pacific-gold-double.webp" alt="The Pacific Gold Double promotional artwork" loading="eager" fetchpriority="high"><figcaption>Plant Based Together · California meets Perú</figcaption></figure>
+    <figure class="burger-art"><img id="burgerWeekArt" src="assets/images/pacific-gold-double.webp" alt="The Pacific Gold Double promotional artwork" loading="eager" fetchpriority="high"></figure>
     <div class="burger-copy">
       <p class="burger-kicker">OUR WEEKLY SIGNATURE</p><p class="burger-date"><time id="burgerWeekDate">This week</time></p>
       <p class="burger-overline">Burger of the Week</p><h2 id="burgerWeekTitle">The Pacific Gold Double</h2>
@@ -390,9 +439,14 @@ footer{max-width:1320px;margin:0 auto;padding:26px clamp(22px,4vw,64px)}#homeSho
 <section id="shop-favorites" class="section shop-editorial"><div class="section-heading"><p class="eyebrow">THE THINGS WE LOVE</p><h2>Shop Our Favorites</h2><p class="section-deck">Thoughtful finds from our kitchen, travels and everyday life.</p></div><div id="homeShopProducts" class="shop-preview"><p>Explore the products we choose for our kitchen and home.</p></div><a class="primary-link" href="/shop/">Explore Our Favorites <span aria-hidden="true">→</span></a></section>
 <section id="besties" class="section besties-editorial"><div class="besties-feature"><div class="besties-copy"><span class="eyebrow">OUR LOCAL FAVORITES</span><h2>Discover Besties</h2><p>We shop at Besties to discover exciting vegan foods and new favorites. Come along as we share the finds we bring back to our kitchen.</p><div class="besties-actions"><a class="pill light" href="https://bestiesveganparadise.com/" target="_blank" rel="noopener noreferrer">Explore Besties’ shop ↗</a><a class="besties-directions" href="https://www.google.com/maps/search/?api=1&query=BESTIES+Vegan+Paradise%2C+4882+Fountain+Ave%2C+Los+Angeles%2C+CA+90029" target="_blank" rel="noopener noreferrer">Visit the Fountain Avenue store →</a></div></div><div class="besties-note"><strong>Vegan finds, shared from our kitchen.</strong><small>Our personal shopping spot in East Hollywood</small></div></div>
 <div id="reviews" class="review-editorial"><div><p class="eyebrow">A FIND WE TRIED</p><h3>Product Reviews</h3><p>Honest notes from our kitchen about vegan products we’ve tried.</p><p class="review-note">A personal note from Chris &amp; Andrés. No paid partnership or commission.</p><a class="text-link" href="https://bestiesveganparadise.com/products/yo-egg-the-sunny-one" target="_blank" rel="noopener noreferrer">Read our Yo Egg — The Sunny One review at Besties ↗</a><p class="review-disclosure">We share personal experiences. Any affiliate relationships are disclosed alongside the relevant recommendation.</p></div><img src="assets/images/yo-egg-sunny-one-kitchen.png" alt="Plant-based sunny-side-up eggs with golden yolks" loading="lazy"></div></section>
-<section id="story" class="section life-editorial"><div class="life-intro"><img src="assets/images/hero-couple-clean.jpg" alt="Chris and Andrés together" loading="lazy"><div><p class="eyebrow">BEYOND THE KITCHEN</p><h2>Two Cultures. One Life.</h2><p>Our relationship, adventures and everyday moments—sharing the cultures, places and experiences that shape life together.</p></div></div><div class="life-video" id="videos"><div class="video-heading"><h3>Latest from our journey</h3><a class="text-link" href="https://www.tiktok.com/@chrisandandres/video/7717485520581905695" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a></div><iframe title="Chris and Andrés on TikTok" loading="lazy" src="https://www.tiktok.com/embed/v2/7717485520581905695" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="life-follow" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">Follow our journey on TikTok <span aria-hidden="true">→</span></a></section>
+<section id="story" class="section life-editorial" aria-labelledby="lifeTitle"><header class="life-heading"><p class="eyebrow">BEYOND THE KITCHEN</p><h2 id="lifeTitle">Two Cultures. One Life.</h2><p>Our relationship, adventures and everyday moments—sharing the cultures, places and experiences that shape life together.</p></header><figure class="life-portrait"><img src="assets/images/hero-couple-clean.jpg" alt="Chris and Andrés together" loading="lazy"></figure></section>
+<section id="videos" class="section tiktok-editorial" aria-labelledby="tiktokTitle"><div class="section-heading"><p class="eyebrow">LIFE LATELY</p><h2 id="tiktokTitle">A little life, lately.</h2><p class="section-deck">Everyday moments, adventures and time together.</p></div><div class="tiktok-grid">
+<figure class="tiktok-card"><iframe title="TikTok: Grocery shopping as a romantic date" loading="lazy" src="https://www.tiktok.com/embed/v2/7718156911903853837?lang=en-US" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><span>01</span><p>Apparently, grocery shopping together is now considered a romantic date.</p><a href="https://www.tiktok.com/@chrisandandres/video/7718156911903853837" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a></figcaption></figure>
+<figure class="tiktok-card"><iframe title="TikTok: Andrés shares his perspective on long distance" loading="lazy" src="https://www.tiktok.com/embed/v2/7718124280935992606?lang=en-US" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><span>02</span><p>What’s the hardest part of a long-distance relationship—and what’s the easiest?</p><a href="https://www.tiktok.com/@chrisandandres/video/7718124280935992606" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a></figcaption></figure>
+<figure class="tiktok-card"><iframe title="TikTok: The little things I miss the most" loading="lazy" src="https://www.tiktok.com/embed/v2/7717937881003658527?lang=en-US" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><span>03</span><p>It’s the little things I miss the most. 41 more days.</p><a href="https://www.tiktok.com/@chrisandandres/video/7717937881003658527" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a></figcaption></figure>
+</div><a class="life-follow" href="https://www.tiktok.com/@chrisandandres" target="_blank" rel="noopener noreferrer">Follow our journey on TikTok <span aria-hidden="true">→</span></a></section>
 <section id="newsletter" class="section newsletter-editorial"><div><p class="eyebrow">NOTES FROM OUR KITCHEN</p><h2>Good food. Good company.</h2><p>New recipes, weekly burgers, plant-based discoveries and little moments from our life together.</p></div><div><form class="email" id="newsletterForm"><label class="visually-hidden" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" name="email" required autocomplete="email" placeholder="Your email address"><button class="pill" type="submit">Subscribe</button></form><p class="newsletter-note">By subscribing, you agree to receive occasional emails from Chris &amp; Andrés. Unsubscribe anytime.</p><p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p></div></section>
-</main><footer>Plant Based Together · Chris & Andrés · <a href="mailto:chris@chrisandandres.com">chris@chrisandandres.com</a><span style="margin-left:14px"><a href="/meal-planner.html" rel="nofollow">Private Meal Planner</a></span><span style="float:right">California meets Perú</span><button class="intro-replay" id="introReplay" type="button">Watch our introduction</button></footer>
+</main><footer>Plant Based Together · Chris & Andrés <span style="margin-left:14px"><a href="/meal-planner.html" rel="nofollow">Private Meal Planner</a></span><span style="float:right">California meets Perú</span><button class="intro-replay" id="introReplay" type="button">Watch our introduction</button></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">Close</button><div id="modalBody"></div></div></div>
 <script>
 const recipes=[
