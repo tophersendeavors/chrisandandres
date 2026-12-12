@@ -23,4 +23,4 @@ deployment:
     - /bin/cp chicken-caesar-wraps.jpg /home/soluykqf/chrisandandres.com/chicken-caesar-wraps.jpg
     - /bin/cp lomo-saltado.jpg /home/soluykqf/chrisandandres.com/lomo-saltado.jpg
     - /bin/cp chocolate-mousse.jpg /home/soluykqf/chrisandandres.com/chocolate-mousse.jpg
-    - /bin/cp -a assets/images /home/soluykqf/chrisandandres.com/assets/images
+    - /bin/cp -a assets/images/. /home/soluykqf/chrisandandres.com/assets/images/
