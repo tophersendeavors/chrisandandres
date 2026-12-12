@@ -6,6 +6,7 @@ deployment:
     - 'if [ -f /home/soluykqf/chrisandandres.com/index.html ]; then /bin/cp -p /home/soluykqf/chrisandandres.com/index.html /home/soluykqf/deploy-backups/chrisandandres.com/index-$(date +%Y%m%d-%H%M%S).html; fi'
     - 'if [ -d /home/soluykqf/chrisandandres.com/assets/images ]; then /bin/cp -a /home/soluykqf/chrisandandres.com/assets/images /home/soluykqf/deploy-backups/chrisandandres.com/images-$(date +%Y%m%d-%H%M%S); fi'
     - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets
+    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets/shop
     - /bin/mkdir -p /home/soluykqf/chrisandandres.com/shop
     - /bin/cp index.html /home/soluykqf/chrisandandres.com/index.html
     - /bin/cp favicon.svg /home/soluykqf/chrisandandres.com/favicon.svg
@@ -27,3 +28,4 @@ deployment:
     - /bin/cp lomo-saltado.jpg /home/soluykqf/chrisandandres.com/lomo-saltado.jpg
     - /bin/cp chocolate-mousse.jpg /home/soluykqf/chrisandandres.com/chocolate-mousse.jpg
     - /bin/cp -a assets/images/. /home/soluykqf/chrisandandres.com/assets/images/
+    - /bin/cp -a assets/shop/. /home/soluykqf/chrisandandres.com/assets/shop/
