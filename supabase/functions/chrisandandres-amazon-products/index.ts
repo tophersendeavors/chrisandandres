@@ -62,7 +62,9 @@ Deno.serve(async (req: Request) => {
     return data;
   };
   const resources = ["images.primary.medium","itemInfo.title","itemInfo.byLineInfo","itemInfo.features","offersV2.listings.price"];
-  const toPreview = (item: any) => ({ asin:item.asin, name:item.itemInfo?.title?.displayValue || "", brand:item.itemInfo?.byLineInfo?.brand?.displayValue || "", image_url:item.images?.primary?.medium?.url || "", product_url:item.detailPageURL || ("https://www.amazon.com/dp/"+item.asin+"?tag="+settings.tracking_id), price:item.offersV2?.listings?.[0]?.price?.money?.displayAmount || null, features:(item.itemInfo?.features?.displayValues || []).slice(0,4) });
+  const amount = (value: any) => value ? Number(String(value).replace(/[^0-9.]/g,"")) || null : null;
+  const toPreview = (item: any) => ({ asin:item.asin, name:item.itemInfo?.title?.displayValue || "", brand:item.itemInfo?.byLineInfo?.brand?.displayValue || "", image_url:item.images?.primary?.medium?.url || "", product_url:item.detailPageURL || ("https://www.amazon.com/dp/"+item.asin+"?tag="+settings.tracking_id), price:item.offersV2?.listings?.[0]?.price?.money?.displayAmount || null, currency:item.offersV2?.listings?.[0]?.price?.money?.currencyCode || "USD", features:(item.itemInfo?.features?.displayValues || []).slice(0,4) });
+  const snapshotFor = (data: any) => ({ name:data.name, brand:data.brand, image_url:data.image_url, image_alt:data.name+" on Amazon", product_url:data.product_url, price:amount(data.price), currency:data.currency || "USD" });
   const getRecipe = async (type: string, key: string) => {
     if (type === "homepage") return { title:HOMEPAGE[key]?.title || "", technique:HOMEPAGE[key]?.technique || "" };
     if (type === "meal_plan") {
@@ -203,7 +205,7 @@ Deno.serve(async (req: Request) => {
       const {data:product,error}=await db.from("chrisandandres_shop_products").insert({
         name:info.name,brand:info.brand,description:english,description_en:english,description_es:spanish,image_url:info.image_url,image_alt:info.name+" on Amazon",
         category_id:category.id,personal_pick:"none",recommendation:"",retailer:"Amazon",product_url:info.product_url,
-        price:info.price?Number(String(info.price).replace(/[^0-9.]/g,""))||null:null,currency:"USD",published:false,featured:false,amazon_asin:asin,amazon_refreshed_at:new Date().toISOString(),amazon_data_expires_at:expiry
+        price:amount(info.price),currency:info.currency || "USD",published:false,featured:false,amazon_asin:asin,amazon_refreshed_at:new Date().toISOString(),amazon_data_expires_at:expiry,amazon_data_snapshot:snapshotFor(info),amazon_data_cleared:false,amazon_was_published:false
       }).select().single();
       if(error) throw error;
       const c=body.candidate_id?await db.from("chrisandandres_amazon_candidates").update({status:"imported",updated_at:new Date().toISOString()}).eq("id",body.candidate_id):null;
@@ -220,17 +222,23 @@ Deno.serve(async (req: Request) => {
     if (op === "refresh_products") {
       if (!readiness.ready) return json({error:"Refresh is gated.",readiness},423);
       const cutoff=body.force ? new Date(Date.now()+365*24*60*60*1000).toISOString() : new Date(Date.now()+2*60*60*1000).toISOString();
-      const {data:products}=await db.from("chrisandandres_shop_products").select("id,amazon_asin").not("amazon_asin","is",null).lte("amazon_data_expires_at",cutoff).limit(body.force ? 10 : 3);
+      const {data:products}=await db.from("chrisandandres_shop_products").select("id,amazon_asin,amazon_was_published,amazon_data_cleared,updated_at").not("amazon_asin","is",null).lte("amazon_data_expires_at",cutoff).limit(body.force ? 10 : 3);
       const results:any[]=[];
       for(const p of products||[]) {
         try {
           const result=await amazon("getItems",{itemIds:[p.amazon_asin],marketplace:"www.amazon.com",partnerTag:settings.tracking_id,resources});
           const item=result.itemsResult?.items?.[0];
-          if(!item){results.push({asin:p.amazon_asin,updated:false});continue}
+          if(!item){await log("product_refresh_failed","Amazon returned no current item during refresh.",null,{asin:p.amazon_asin});results.push({asin:p.amazon_asin,updated:false});continue}
           const d=toPreview(item), expiry=new Date(Date.now()+22*60*60*1000).toISOString();
-          const {error}=await db.from("chrisandandres_shop_products").update({name:d.name,brand:d.brand,image_url:d.image_url,image_alt:d.name+" on Amazon",product_url:d.product_url,price:d.price?Number(String(d.price).replace(/[^0-9.]/g,""))||null:null,amazon_refreshed_at:new Date().toISOString(),amazon_data_expires_at:expiry,updated_at:new Date().toISOString()}).eq("id",p.id);
-          results.push({asin:p.amazon_asin,updated:!error});
-        }catch(e){results.push({asin:p.amazon_asin,updated:false,error:String(e).slice(0,200)})}
+          const patch:Record<string,unknown> = {name:d.name,brand:d.brand,image_url:d.image_url,image_alt:d.name+" on Amazon",product_url:d.product_url,price:amount(d.price),currency:d.currency || "USD",amazon_refreshed_at:new Date().toISOString(),amazon_data_expires_at:expiry,amazon_data_snapshot:snapshotFor(d),amazon_data_cleared:false,updated_at:new Date().toISOString()};
+          const canRestore = !!(d.name && d.image_url);
+          if(p.amazon_was_published && canRestore){patch.published=true;patch.amazon_was_published=false}
+          const {data:updated,error}=await db.from("chrisandandres_shop_products").update(patch).eq("id",p.id).eq("amazon_asin",p.amazon_asin).eq("updated_at",p.updated_at).select("id").maybeSingle();
+          if(error) throw error;
+          if(!updated){await log("product_refresh_skipped","Product changed during API refresh; no catalog fields were overwritten.",null,{asin:p.amazon_asin});results.push({asin:p.amazon_asin,updated:false,skipped:true});continue}
+          if(p.amazon_was_published && !canRestore) await log("product_refresh_incomplete","Fresh API data did not include required title and image; product remains hidden.",null,{asin:p.amazon_asin});
+          results.push({asin:p.amazon_asin,updated:true,published:!!(p.amazon_was_published && canRestore)});
+        }catch(e){await log("product_refresh_failed","Amazon product refresh failed.",null,{asin:p.amazon_asin,reason:String(e).slice(0,200)});results.push({asin:p.amazon_asin,updated:false,error:String(e).slice(0,200)})}
       }
       await log("products_refreshed","Attempted refresh for "+results.length+" catalog products.",null,{count:results.length});
       return json({results});
