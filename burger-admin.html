@@ -18,7 +18,7 @@
 <label class="field"><span><input type="checkbox" id="featured"> Set as Burger of the Week</span></label>
 <div class="field wide"><button class="button" type="submit">Save burger</button><p id="formMsg" class="msg" role="status"></p></div></form></section>
 <section class="card"><h2>Published and archived burgers</h2><div class="table-wrap"><table><thead><tr><th>Artwork</th><th>Burger</th><th>Week</th><th>Feature / recipe</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted">Drafts appear here only while you are signed in.</p></section></div></main><script>
-const URL='https://wvhnfnmndtnkjrhxfqbf.supabase.co',KEY='sb_publishable_aZzf01QkS8Tp1IGtKTtJVA_cZKwy-WW',OWNER='chris@chrisandandres.com',db=supabase.createClient(URL,KEY),$=id=>document.getElementById(id);let burgers=[];
+const SUPABASE_URL='https://wvhnfnmndtnkjrhxfqbf.supabase.co',KEY='sb_publishable_aZzf01QkS8Tp1IGtKTtJVA_cZKwy-WW',OWNER='chris@chrisandandres.com',db=supabase.createClient(SUPABASE_URL,KEY),$=id=>document.getElementById(id);let burgers=[];
 function note(id,text){$(id).textContent=text}
 function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');load()}
 async function init(){const{data:{session}}=await db.auth.getSession();if(session?.user?.email?.toLowerCase()===OWNER)showApp();else if(session)await db.auth.signOut()}
