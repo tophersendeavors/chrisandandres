@@ -15,6 +15,9 @@ deployment:
     - /bin/cp llms.txt /home/soluykqf/chrisandandres.com/llms.txt
     - /bin/cp newsletter-admin.html /home/soluykqf/chrisandandres.com/newsletter-admin.html
     - /bin/cp meal-planner.html /home/soluykqf/chrisandandres.com/meal-planner.html
+    - /bin/cp burger-admin.html /home/soluykqf/chrisandandres.com/burger-admin.html
+    - /bin/cp burger-recipe.html /home/soluykqf/chrisandandres.com/burger-recipe.html
+    - /bin/cp burgers.html /home/soluykqf/chrisandandres.com/burgers.html
     - /bin/cp unsubscribe.html /home/soluykqf/chrisandandres.com/unsubscribe.html
     - /bin/cp shop/index.html /home/soluykqf/chrisandandres.com/shop/index.html
     - /bin/cp shop/admin.html /home/soluykqf/chrisandandres.com/shop/admin.html
