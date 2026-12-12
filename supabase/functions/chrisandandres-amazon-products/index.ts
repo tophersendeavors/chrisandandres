@@ -22,7 +22,7 @@ Deno.serve(async (req: Request) => {
   const user = userResponse.ok ? await userResponse.json() : null;
   const body = await req.json().catch(() => ({}));
   let op = String(body.op || "");
-  const adminOps = ["status","settings","scan_all","discover","process_queue","review","import_draft","dismiss","refresh_products","history","unpublish"];
+  const adminOps = ["status","settings","verify_credentials","scan_all","discover","process_queue","review","import_draft","dismiss","refresh_products","history","unpublish"];
   const db = createClient(url, service, { auth: { persistSession: false } });
   let workerAuthorized = false;
   if (op === "worker") {
@@ -114,6 +114,13 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       await log("settings_updated","Amazon automation settings changed.");
       return json({settings:data,readiness});
+    }
+    if (op === "verify_credentials") {
+      if (!readiness.ready) return json({error:"Amazon API verification is gated; no Amazon request was made.",readiness},423);
+      const response=await amazon("searchItems",{keywords:"stainless steel skillet",marketplace:"www.amazon.com",partnerTag:settings.tracking_id,itemCount:1,resources:["itemInfo.title"]});
+      const count=(response.searchResult?.items||[]).length;
+      await log("api_verified","Amazon authentication and product search succeeded.",null,{match_count:count});
+      return json({authenticated:true,search_access:true,match_count:count});
     }
     if (op === "scan_all") {
       if (!readiness.ready) return json({error:"Discovery is gated; no Amazon request was made.",readiness},423);
