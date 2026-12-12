@@ -155,3 +155,12 @@ The system accepts links from Amazon Associates, individual brands, retailers, t
 ### Migration
 
 The schema and RLS setup are recorded in `supabase/migrations/20261211_create_chrisandandres_shop.sql`. It was applied to the existing project without touching the unrelated `fit_*` commerce tables.
+
+
+## Burger of the Week publishing
+
+The homepage reads its featured burger from `public.chrisandandres_burgers`. The current feature is The Pacific Gold Double; its published promotional card is separate from its recipe publication state. This lets the homepage feature use approved artwork and description while ingredient quantities and preparation instructions remain unpublished until completed.
+
+Open `/burger-admin.html` after signing in with the site owner email (also linked from the private meal planner). The owner can upload the promotional artwork and standalone food photo, set a week, edit the description, add confirmed ingredients and preparation steps, add sauce details and related product URLs, publish a complete recipe, feature a published burger, or archive a previous one. Recipe publication is blocked unless ingredient quantities, units, and instructions are present. Public rows are limited by RLS to published and archived records; draft access and writes are owner-only. Artwork uploads use the existing public `dp-public-assets` bucket under `chris-and-andres/burgers/` with owner-scoped write policies.
+
+The homepage now uses the actual published meal plan, removes duplicated menu promos, and places the day selector and grocery list behind an expandable detail view. It does not invent sample weekly menus. The Spanish toggle translates the redesigned editorial sections; user-authored meal and recipe titles continue to display as published.
