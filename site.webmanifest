@@ -1,12 +1,12 @@
 {
-  "name": "Plant Based Together",
-  "short_name": "Plant Based",
-  "description": "Plant-based recipes, weekly meal plans, and California and Peruvian flavors from Chris and Andrés.",
+  "name": "Chris & Andrés",
+  "short_name": "Chris & Andrés",
+  "description": "Our personal story, adventures and plant-based journey.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#f8f8f4",
-  "theme_color": "#244d1c",
+  "background_color": "#f8f4ee",
+  "theme_color": "#925340",
   "icons": [
     {
       "src": "/favicon.svg",

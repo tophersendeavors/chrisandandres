@@ -10,6 +10,7 @@ deployment:
     - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets/images
     - /bin/mkdir -p /home/soluykqf/chrisandandres.com/shop
     - /bin/mkdir -p /home/soluykqf/chrisandandres.com/support
+    - /bin/cp plant-based.html /home/soluykqf/chrisandandres.com/plant-based.html
     - /bin/cp index.html /home/soluykqf/chrisandandres.com/index.html
     - /bin/cp favicon.svg /home/soluykqf/chrisandandres.com/favicon.svg
     - /bin/cp site.webmanifest /home/soluykqf/chrisandandres.com/site.webmanifest
