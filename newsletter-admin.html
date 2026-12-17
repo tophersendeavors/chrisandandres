@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f5f6f1">
-<title>Newsletter Studio | Plant Based Together</title>
+<title>Newsletter Studio | Vegan Life Together</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--forest:#244d1c;--leaf:#648b4b;--ink:#22251f;--muted:#687064;--cream:#f6f7f2;--line:#e2e7dc;--white:rgba(255,255,255,.82);--shadow:0 24px 70px rgba(26,48,21,.11)}
@@ -15,7 +15,7 @@
 <body>
 <div class="shell">
 <header class="top">
- <div class="brand"><div class="mark">♧</div><div><b>Plant Based Together</b><small>CHRIS & ANDRÉS · NEWSLETTER STUDIO</small></div></div>
+ <div class="brand"><div class="mark">♧</div><div><b>Vegan Life Together</b><small>CHRIS & ANDRÉS · NEWSLETTER STUDIO</small></div></div>
  <div class="top-right"><span class="tag">Private workspace</span><button class="ghost hidden" id="signOut">Sign out</button></div>
 </header>
 <section class="login glass" id="login">
@@ -74,7 +74,7 @@
   </section>
  </main>
 </div>
-<div class="footer">Plant Based Together · Chris & Andrés · Admin tools are not indexed.</div>
+<div class="footer">Vegan Life Together · Chris & Andrés · Admin tools are not indexed.</div>
 </div>
 <script>
 (() => {
@@ -185,7 +185,7 @@
  $('saveDraft').onclick=()=>saveDraft();
  function renderPreview(){
    const content=cleanHtml($('content').innerHTML),subject=esc($('subject').value||'Your newsletter subject');
-   $('preview').innerHTML='<div style="color:#74806c;font-size:11px;margin-bottom:8px">FROM CHRIS & ANDRÉS</div><h2 style="font-size:20px">'+subject+'</h2>'+( $('previewText').value?'<p style="color:#697064;font-size:13px">'+esc($('previewText').value)+'</p>':'')+'<div>'+content+'</div><hr><p style="font-size:11px;color:#777">You are receiving this because you subscribed to Plant Based Together. Unsubscribe link included.</p>';
+   $('preview').innerHTML='<div style="color:#74806c;font-size:11px;margin-bottom:8px">FROM CHRIS & ANDRÉS</div><h2 style="font-size:20px">'+subject+'</h2>'+( $('previewText').value?'<p style="color:#697064;font-size:13px">'+esc($('previewText').value)+'</p>':'')+'<div>'+content+'</div><hr><p style="font-size:11px;color:#777">You are receiving this because you subscribed to Vegan Life Together. Unsubscribe link included.</p>';
  }
  $('previewCampaign').onclick=renderPreview;
  document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.command,false,null);$('content').focus()});

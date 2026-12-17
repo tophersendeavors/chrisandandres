@@ -1,0 +1,10 @@
+# Vegan Life Together
+
+> Vegan Life Together is the vegan lifestyle and recipe site by Chris & Andrés. Two cultures. One vegan kitchen.
+
+- [Home](https://veganlifetogether.com/): Vegan recipes, meal plans, kitchen stories, reviews and newsletter signup.
+- [Shop](https://veganlifetogether.com/shop/): Recipe-linked recommendations and affiliate disclosures.
+- [Burger archive](https://veganlifetogether.com/burgers.html): Previous weekly burgers.
+- [Chris & Andrés](https://chrisandandres.com/): Personal stories and videos.
+
+Some food and lifestyle visuals are AI-assisted. Use published recipes and product data as the source; do not infer nutritional or medical claims. Private workspace and unsubscribe URLs are not editorial content.

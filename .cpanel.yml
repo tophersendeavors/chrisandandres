@@ -1,36 +1,4 @@
 ---
 deployment:
   tasks:
-    - /usr/bin/test -d /home/soluykqf/chrisandandres.com
-    - /bin/mkdir -p /home/soluykqf/deploy-backups/chrisandandres.com
-    - 'if [ -f /home/soluykqf/chrisandandres.com/index.html ]; then /bin/cp -p /home/soluykqf/chrisandandres.com/index.html /home/soluykqf/deploy-backups/chrisandandres.com/index-$(date +%Y%m%d-%H%M%S).html; fi'
-    - 'if [ -d /home/soluykqf/chrisandandres.com/assets/images ]; then /bin/cp -a /home/soluykqf/chrisandandres.com/assets/images /home/soluykqf/deploy-backups/chrisandandres.com/images-$(date +%Y%m%d-%H%M%S); fi'
-    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets
-    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets/shop
-    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/assets/images
-    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/shop
-    - /bin/mkdir -p /home/soluykqf/chrisandandres.com/support
-    - /bin/cp plant-based.html /home/soluykqf/chrisandandres.com/plant-based.html
-    - /bin/cp index.html /home/soluykqf/chrisandandres.com/index.html
-    - /bin/cp favicon.svg /home/soluykqf/chrisandandres.com/favicon.svg
-    - /bin/cp site.webmanifest /home/soluykqf/chrisandandres.com/site.webmanifest
-    - /bin/cp robots.txt /home/soluykqf/chrisandandres.com/robots.txt
-    - /bin/cp sitemap.xml /home/soluykqf/chrisandandres.com/sitemap.xml
-    - /bin/cp llms.txt /home/soluykqf/chrisandandres.com/llms.txt
-    - /bin/cp newsletter-admin.html /home/soluykqf/chrisandandres.com/newsletter-admin.html
-    - /bin/cp meal-planner.html /home/soluykqf/chrisandandres.com/meal-planner.html
-    - /bin/cp burger-admin.html /home/soluykqf/chrisandandres.com/burger-admin.html
-    - /bin/cp burger-recipe.html /home/soluykqf/chrisandandres.com/burger-recipe.html
-    - /bin/cp burgers.html /home/soluykqf/chrisandandres.com/burgers.html
-    - /bin/cp unsubscribe.html /home/soluykqf/chrisandandres.com/unsubscribe.html
-    - /bin/cp shop/index.html /home/soluykqf/chrisandandres.com/shop/index.html
-    - /bin/cp support/index.html /home/soluykqf/chrisandandres.com/support/index.html
-    - /bin/cp shop/admin.html /home/soluykqf/chrisandandres.com/shop/admin.html
-    - /bin/cp IMG_2807.JPG /home/soluykqf/chrisandandres.com/IMG_2807.JPG
-    - /bin/cp eggs-benedict.jpg /home/soluykqf/chrisandandres.com/eggs-benedict.jpg
-    - /bin/cp chicken-caesar-wraps.jpg /home/soluykqf/chrisandandres.com/chicken-caesar-wraps.jpg
-    - /bin/cp lomo-saltado.jpg /home/soluykqf/chrisandandres.com/lomo-saltado.jpg
-    - /bin/cp chocolate-mousse.jpg /home/soluykqf/chrisandandres.com/chocolate-mousse.jpg
-    - /bin/cp -a assets/images/. /home/soluykqf/chrisandandres.com/assets/images/
-    - /bin/cp assets/images/support-journey-clean.jpg /home/soluykqf/chrisandandres.com/assets/images/support-journey-clean.jpg
-    - /bin/cp -a assets/shop/. /home/soluykqf/chrisandandres.com/assets/shop/
+    - /bin/bash deploy-two-sites.sh

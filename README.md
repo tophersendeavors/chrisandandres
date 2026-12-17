@@ -1,6 +1,6 @@
-# Chris & Andrés — Personal Site & Plant Based Together
+# Chris & Andrés — Personal Site & Vegan Life Together
 
-Source and operating guide for [chrisandandres.com](https://chrisandandres.com/), a static website with Supabase-backed meal planning and newsletter features.
+Source and operating guide for [chrisandandres.com](https://chrisandandres.com/) and [veganlifetogether.com](https://veganlifetogether.com/), a static website with Supabase-backed meal planning and newsletter features.
 
 ## How the site is built
 
@@ -11,7 +11,7 @@ The public site uses plain HTML, CSS, and browser JavaScript. There is no fronte
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Personal landing page with two journey choices, personal story, and videos |
-| `plant-based.html` | Plant Based Together: recipes, weekly menu, grocery list, newsletter signup, SEO metadata, and structured data |
+| `plant-based.html` | Vegan Life Together: recipes, weekly menu, grocery list, newsletter signup, SEO metadata, and structured data |
 | `meal-planner.html` | Private owner workspace for drafting, editing, approving, illustrating, and publishing meal plans |
 | `newsletter-admin.html` | Private newsletter studio for subscriber management and campaigns |
 | `unsubscribe.html` | Subscriber unsubscribe landing page |
@@ -25,7 +25,7 @@ The two private admin pages include `noindex,nofollow` metadata. They still enfo
 
 ## Website identity and navigation
 
-`/` is the personal Chris & Andrés website. `/plant-based.html` is the existing Plant Based Together kitchen and editorial website. Existing recipe, plan, shop, review, and newsletter fragment URLs on `/` redirect to their same fragments on the vegan page. A future dedicated domain can be connected after registration and hosting configuration; do not move the existing API origins until the relevant CORS and auth settings have been reviewed.
+The personal site is `https://chrisandandres.com/`. Vegan Life Together is `https://veganlifetogether.com/`. The vegan source remains in `plant-based.html` and is deployed as the new domain's `index.html`. Both sites share the existing GitHub repo, cPanel account, Supabase and n8n. Old public vegan routes redirect to their corresponding new-domain locations with query and fragment intact. Private owner workspaces and legacy unsubscribe links remain on the existing domain to preserve authentication, email delivery and all saved data. Newsletter signup uses the same workflow with both origins allowed. No new admin account or auth redirect required. The existing original video is hosted on the personal site's asset URL and should be rerecorded with the new brand when ready.
 
 ## Meal planning and publishing
 
@@ -39,7 +39,7 @@ The two private admin pages include `noindex,nofollow` metadata. They still enfo
    - `POST { action: "approve", id }` — approve a saved plan.
    - `POST { action: "publish", id }` — publish an approved plan after every meal has an image.
 4. After approval, “Generate meal photos” sends a request for each meal without an image, in sequence. The photo workflow verifies the owner and plan status, builds an image prompt from the meal, generates the image, saves it to Supabase Storage, and writes the public image URL back to the meal. The current image model is `gpt-image-2`.
-5. Publishing updates the saved plan status. The Plant Based Together homepage calls the Supabase RPC `get_chrisandandres_current_meal_plan()`, which returns the most recently published plan by `published_at`. The Plant Based Together page uses its `week_start` and meal image URLs to display the week, recipes, and photos.
+5. Publishing updates the saved plan status. The Vegan Life Together homepage calls the Supabase RPC `get_chrisandandres_current_meal_plan()`, which returns the most recently published plan by `published_at`. The Vegan Life Together page uses its `week_start` and meal image URLs to display the week, recipes, and photos.
 
 **Operational note:** the planner’s photo button queues all missing photos for the selected plan; it does not offer a per-meal photo retry. Publishing is disabled until all meals have images. A newly published plan replaces the previous one on the public homepage according to publication time.
 
@@ -88,7 +88,7 @@ The site contains a Supabase **publishable** client key so browser code can use 
 ### Important owner and URL settings
 
 - Owner email is checked in the meal planner page and again by the server-side Edge Function and n8n owner-verified workflows. If the owner email changes, update and verify each check consistently.
-- CORS and Supabase Auth redirect allowlists must include the production origin `https://chrisandandres.com` (and `www` only if that hostname is actively used).
+- CORS for the public newsletter intake allows both owned domains. The existing Supabase Auth redirect allowlist and admin workflow origins remain on chrisandandres.com.
 - Do not point this project at another site’s Supabase project or subscriber table. The meal plan and newsletter tables are specifically named for Chris & Andrés.
 
 ## Local preview
@@ -111,7 +111,7 @@ The GitHub default branch is `main`. A GitHub commit alone does **not** run the 
 2. In cPanel, open **Git™ Version Control** and the repository at `/home/soluykqf/repositories/chrisandandres`.
 3. Choose **Update from Remote** to pull the current `main` branch.
 4. Confirm the HEAD commit is the intended commit.
-5. Choose **Deploy HEAD Commit**. The tasks in `.cpanel.yml` back up the current homepage/assets and copy the site files into `/home/soluykqf/chrisandandres.com`.
+5. Choose **Deploy HEAD Commit**. The tasks in `.cpanel.yml` run `deploy-two-sites.sh`, which checks both document roots, backs up existing relevant public files, publishes Vegan Life Together at `/home/soluykqf/veganlifetogether.com`, then publishes the personal site and legacy redirects at `/home/soluykqf/chrisandandres.com`.
 6. Open the live page with a fresh reload and verify the changed content and any relevant dynamic feature.
 
 The deployment script copies files into the domain document root; it does not deploy Supabase schema/functions or n8n workflows. Those backend components are managed in their respective services.
@@ -135,7 +135,7 @@ Meal plans and subscriber records are separate datasets. Owner-only pages are no
 
 ## Shop Our Favorites
 
-The curated shopping page is `/shop/`; the owner console is `/shop/admin.html` (noindex). Both are plain HTML/CSS/JavaScript and use the existing Supabase project `wvhnfnmndtnkjrhxfqbf`; product edits publish directly from Supabase without a GitHub deployment. The Plant Based Together homepage shows up to four featured products and links to the shop.
+The curated shopping page is `/shop/`; the owner console is `/shop/admin.html` (noindex). Both are plain HTML/CSS/JavaScript and use the existing Supabase project `wvhnfnmndtnkjrhxfqbf`; product edits publish directly from Supabase without a GitHub deployment. The Vegan Life Together homepage shows up to four featured products and links to the shop.
 
 ### Tables and permissions
 
