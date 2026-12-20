@@ -29,9 +29,17 @@ cp burger-recipe.html burgers.html "$vegan/"
 cp vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml vegan-site/llms.txt "$vegan/"
 # Preserve existing authenticated owner workspaces and old unsubscribe links on their original origin.
 mkdir -p "$personal/support" "$personal/terms" "$personal/privacy"
-cp support/index.html "$personal/support/index.html"
-cp terms/index.html "$personal/terms/index.html"
-cp privacy/index.html "$personal/privacy/index.html"
+# Only instrument the four public Chris & Andrés pages.
+cp ca-analytics.js "$personal/ca-analytics.js"
+publish_public_page() {
+  local tmp="$personal/$1.tmp-$stamp"
+  sed 's|</head>|<script defer src="/ca-analytics.js"></script></head>|' "$1" > "$tmp"
+  grep -q 'src="/ca-analytics.js"' "$tmp"
+  mv "$tmp" "$personal/$1"
+}
+publish_public_page privacy/index.html
+publish_public_page terms/index.html
+publish_public_page support/index.html
 cp meal-planner.html newsletter-admin.html burger-admin.html unsubscribe.html "$personal/"
 cp shop/admin.html "$personal/shop/admin.html"
 cp site.webmanifest robots.txt sitemap.xml llms.txt "$personal/"
@@ -40,4 +48,4 @@ cp legacy/vegan-home.html "$personal/plant-based.html"
 cp legacy/vegan-shop.html "$personal/shop/index.html"
 cp legacy/vegan-burger.html "$personal/burger-recipe.html"
 cp legacy/vegan-burgers.html "$personal/burgers.html"
-cp index.html "$personal/index.html"
+publish_public_page index.html
