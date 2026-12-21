@@ -1,4 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/bash deploy-two-sites.sh
+    - /bin/bash deploy-personal.sh
