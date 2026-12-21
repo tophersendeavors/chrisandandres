@@ -9,7 +9,7 @@ stamp="$(date +%Y%m%d-%H%M%S)"
 test -d "$personal"
 test -d "$vegan"
 test "$(realpath "$personal")" != "$(realpath "$vegan")"
-for f in index.html plant-based.html shop/index.html support/index.html burger-recipe.html burgers.html vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml legacy/vegan-home.html legacy/vegan-shop.html legacy/vegan-burger.html legacy/vegan-burgers.html; do test -f "$f"; done
+for f in two-eras/index.html two-eras/mug.webp two-eras/logo.webp two-eras/vintage.webp two-eras/collection.webp index.html plant-based.html shop/index.html support/index.html burger-recipe.html burgers.html vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml legacy/vegan-home.html legacy/vegan-shop.html legacy/vegan-burger.html legacy/vegan-burgers.html; do test -f "$f"; done
 for site in "$personal" "$vegan"; do
   name="$(basename "$site")"
   mkdir -p "$backup/$name/$stamp"
@@ -29,7 +29,10 @@ cp burger-recipe.html burgers.html "$vegan/"
 cp vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml vegan-site/llms.txt "$vegan/"
 # Preserve existing authenticated owner workspaces and old unsubscribe links on their original origin.
 mkdir -p "$personal/support" "$personal/terms" "$personal/privacy"
-# Only instrument the four public Chris & Andrés pages.
+mkdir -p "$personal/two-eras"
+if [ -f "$personal/two-eras/index.html" ]; then cp -a "$personal/two-eras" "$backup/$(basename "$personal")/$stamp/"; fi
+cp two-eras/*.webp "$personal/two-eras/"
+# Instrument public Chris & Andrés pages.
 cp ca-analytics.js "$personal/ca-analytics.js"
 publish_public_page() {
   local tmp="$personal/$1.tmp-$stamp"
@@ -37,6 +40,7 @@ publish_public_page() {
   grep -q 'src="/ca-analytics.js"' "$tmp"
   mv "$tmp" "$personal/$1"
 }
+publish_public_page two-eras/index.html
 publish_public_page privacy/index.html
 publish_public_page terms/index.html
 publish_public_page support/index.html
