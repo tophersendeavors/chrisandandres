@@ -120,7 +120,16 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 </style>
 <main><header><b class="brand">Chris <i>&amp;</i> Andrés</b><nav id="actions" hidden><button id="refresh" class="primary">↻ Refresh</button><button id="logout">Sign out</button></nav></header>
 <p role="alert" id="err"></p>
-<section class="panel" id="login"><small>CHRISANDANDRES.COM · OWNER ACCESS</small><h1>Site traffic</h1><p>Use the email code for your existing site owner account.</p><button class="primary" id="send">Email me a code</button><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Email code" aria-label="Email code"><button id="verify">Open dashboard</button><p id="notice" role="status"></p></section>
+<form class="panel" id="login" method="post">
+<small>CHRISANDANDRES.COM · OWNER ACCESS</small>
+<h1>Site traffic</h1>
+<label for="account">Owner email</label>
+<input id="account" type="email" autocomplete="username" value="<?=OWNER?>" readonly>
+<label for="password">Chris &amp; Andrés account password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button class="primary" type="submit" id="verify">Sign in</button>
+<p>Use your existing Chris &amp; Andrés site password.</p>
+</form>
 <div id="dashboard" hidden><div class="intro"><h1>Site traffic</h1><p id="checked"></p></div>
 <section><div class="line"><h2>Google Analytics</h2><nav><button id="today" aria-pressed="true">Today</button><button id="week" aria-pressed="false">Last 7 days</button></nav></div>
 <div id="google"></div>
@@ -217,16 +226,22 @@ function stats(){
 }
 async function auth(path,body){
  const r=await fetch(base+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});
- if(!r.ok)throw Error('Sign-in failed. Check your email code or request a new one in a minute.');
+ if(!r.ok){
+  if(r.status===429)throw Error('Too many attempts. Please wait before trying again.');
+  if(r.status>=500)throw Error('Sign-in service unavailable. Try again shortly.');
+  if(path.includes('refresh_token')){clearSession();throw Error('Session expired. Please sign in.')}
+  throw Error('Could not sign in. Check your Chris & Andrés password.');
+ }
  return r.json();
 }
 function save(s){session=s;sessionStorage.setItem('caTraffic',JSON.stringify(s))}
-function reset(){sessionStorage.removeItem('caTraffic');location.reload()}
+function clearSession(){sessionStorage.removeItem('caTraffic');$('login').hidden=false;$('dashboard').hidden=$('actions').hidden=true;session=null}
+function reset(){clearSession();location.reload()}
 async function request(action){
  if(!session)throw Error('Sign in first.');
  if(Date.now()/1000>session.expires_at-90)save(await auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token}));
  const r=await fetch('?do='+action,{method:'POST',headers:{'X-Owner-Token':session.access_token},cache:'no-store'});
- if([401,403].includes(r.status)){sessionStorage.removeItem('caTraffic');$('login').hidden=false;$('dashboard').hidden=$('actions').hidden=true;session=null}
+ if([401,403].includes(r.status))clearSession();
  const result=await r.json();if(!r.ok)throw Error(result.error||'Report unavailable.');return result;
 }
 async function refresh(){
@@ -240,8 +255,18 @@ async function refresh(){
  finally{loading=false;$('refresh').disabled=false}
 }
 function bind(id,fn){$(id).onclick=async()=>{$(id).disabled=true;$('err').textContent='';try{await fn()}catch(e){$('err').textContent=e.message}finally{$(id).disabled=false}}}
-bind('send',async()=>{await auth('otp',{email,create_user:false});$('notice').textContent='Check your owner inbox for the code.'});
-bind('verify',async()=>{const s=await auth('verify',{email,token:$('code').value.trim(),type:'email'});$('code').value='';save(s);await refresh()});
+$('login').onsubmit=async event=>{
+ event.preventDefault();
+ if($('verify').disabled)return;
+ $('verify').disabled=true;$('err').textContent='';
+ try{
+  const s=await auth('token?grant_type=password',{email,password:$('password').value});
+  $('password').value='';
+  if(!s.access_token||s.user?.email?.toLowerCase()!==email)throw Error('Owner sign-in required.');
+  save(s);await refresh();
+ }catch(e){$('err').textContent=e.message}
+ finally{$('verify').disabled=false}
+};
 bind('copy',async()=>{const task=request('setup').then(r=>$('template').textContent.replace('__KEY__',r.key));
  if(window.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({'text/plain':task.then(t=>new Blob([t],{type:'text/plain'}))})]);else await navigator.clipboard.writeText(await task);
  $('copied').textContent='Copied. Paste only into your private Google project.'});
