@@ -9,7 +9,7 @@ stamp="$(date +%Y%m%d-%H%M%S)"
 test -d "$personal"
 test -d "$vegan"
 test "$(realpath "$personal")" != "$(realpath "$vegan")"
-for f in two-eras/index.html two-eras/mug.webp two-eras/logo.webp two-eras/vintage.webp two-eras/collection.webp index.html plant-based.html shop/index.html support/index.html burger-recipe.html burgers.html vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml legacy/vegan-home.html legacy/vegan-shop.html legacy/vegan-burger.html legacy/vegan-burgers.html; do test -f "$f"; done
+for f in traffic.php two-eras/index.html two-eras/mug.webp two-eras/logo.webp two-eras/vintage.webp two-eras/collection.webp index.html plant-based.html shop/index.html support/index.html burger-recipe.html burgers.html vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml legacy/vegan-home.html legacy/vegan-shop.html legacy/vegan-burger.html legacy/vegan-burgers.html; do test -f "$f"; done
 for site in "$personal" "$vegan"; do
   name="$(basename "$site")"
   mkdir -p "$backup/$name/$stamp"
@@ -53,3 +53,10 @@ cp legacy/vegan-shop.html "$personal/shop/index.html"
 cp legacy/vegan-burger.html "$personal/burger-recipe.html"
 cp legacy/vegan-burgers.html "$personal/burgers.html"
 publish_public_page index.html
+
+# The owner traffic panel runs on the personal domain only.
+if [ -f "$personal/traffic.php" ]; then
+  cp -p "$personal/traffic.php" "$backup/$(basename "$personal")/$stamp/traffic.php"
+fi
+cp traffic.php "$personal/.traffic-$stamp.php"
+mv "$personal/.traffic-$stamp.php" "$personal/traffic.php"
