@@ -60,3 +60,11 @@ if [ -f "$personal/traffic.php" ]; then
 fi
 cp traffic.php "$personal/.traffic-$stamp.php"
 mv "$personal/.traffic-$stamp.php" "$personal/traffic.php"
+
+# Optional read-only domain lookup. PHP stores only names mapped to this site.
+# Shared hosting may not offer CLI tools. The dashboard also reads AWStats aliases.
+if command -v uapi >/dev/null && command -v php >/dev/null; then
+  if ! uapi --output=json DomainInfo domains_data | php "$personal/traffic.php" --map-traffic; then
+    echo 'cPanel domain lookup unavailable. Using local report configuration.'
+  fi
+fi
