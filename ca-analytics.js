@@ -3,7 +3,7 @@
   const id = 'G-C0BXJXJ0YT';
   const key = 'ca-analytics-v1';
   if (!['chrisandandres.com','www.chrisandandres.com'].includes(location.hostname) ||
-      !/^\/(?:two-eras\/|support\/|terms\/|privacy\/)?(?:index\.html)?$/.test(location.pathname) ||
+      !/^\/(?:two-eras\/|support\/|terms\/|privacy\/|videos\/)?(?:index\.html)?$/.test(location.pathname) ||
       window.caAnalyticsReady) return;
   window.caAnalyticsReady = true;
   let choice;
