@@ -40,18 +40,84 @@ function report($path){
  }
  fclose($f);return $out['days']?$out:null;
 }
-function serverData(){
- $stats=[];$logs=[];$root=HOME.'/tmp/awstats/';
- foreach(['HTTPS'=>'chrisandandres.com-ssl_log','HTTP'=>'chrisandandres.com'] as $type=>$domain){
-  $file=HOME.'/access-logs/'.$domain;
-  if(is_readable($file))$logs[$type]=recent($file);
-  foreach([date('mY'),date('mY',strtotime('first day of last month'))] as $m){
-   $paths=[$root."awstats$m.$domain.txt"];
-   if($type==='HTTPS')$paths[]=$root."ssl/awstats$m.chrisandandres.com.txt";
-   foreach($paths as $p)if($r=report($p)){$stats[$type.' '.substr($m,0,2).'/'.substr($m,2)]=$r;break;}
+const TRAFFIC_HOST='chrisandandres.com';
+function trafficName($name){
+ return is_string($name)&&strlen($name)<=253&&preg_match('/^[a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)+$/D',$name);
+}
+// At deployment, retain only the hosting name tied to this exact website.
+function linkedNames($data){
+ $names=[];
+ if(!is_array($data))return [];
+ $root=rtrim((string)($data['documentroot']??''),'/');
+ $hosts=preg_split('/\s+/',strtolower((string)($data['serveralias']??'')));
+ $hosts[]=strtolower((string)($data['domain']??''));
+ if($root===HOME.'/'.TRAFFIC_HOST && in_array(TRAFFIC_HOST,$hosts,true)){
+  foreach(['servername','subdomain','domain'] as $field){
+   $v=strtolower((string)($data[$field]??''));
+   if(trafficName($v)&&$v!==TRAFFIC_HOST)$names[]=$v;
   }
  }
- return ['stats'=>$stats,'logs'=>$logs,'checked'=>time()];
+ foreach($data as $child)if(is_array($child))$names=array_merge($names,linkedNames($child));
+ return array_values(array_unique($names));
+}
+if(PHP_SAPI==='cli'&&($argv[1]??'')==='--map-traffic'){
+ umask(0077);
+ $api=json_decode(stream_get_contents(STDIN),true);
+ if(($api['result']['status']??0)!=1)exit(1);
+ $names=linkedNames($api['result']['data']??[]);
+ if(!is_dir(DIRDATA)&&!@mkdir(DIRDATA,0700))exit(1);
+ $tmp=tempnam(DIRDATA,'mapping');
+ if(!$tmp||!file_put_contents($tmp,json_encode($names))||!rename($tmp,DIRDATA.'/hosts.json'))exit(1);
+ exit(0);
+}
+function trafficHosts($root){
+ $names=[TRAFFIC_HOST];
+ $saved=json_decode(@file_get_contents(DIRDATA.'/hosts.json')?:'[]',true);
+ if(is_array($saved))foreach($saved as $name)if(trafficName($name))$names[]=$name;
+ foreach([$root,$root.'ssl/'] as $dir){
+  foreach(@scandir($dir)?:[] as $file){
+   if(!preg_match('/^awstats\.(.+)\.conf$/D',$file,$m)||!trafficName($m[1]))continue;
+   $f=@fopen($dir.$file,'rb');if(!$f)continue;
+   while(($line=fgets($f))!==false){
+    if(!preg_match('/^\s*(?:SiteDomain|HostAliases)\s*=\s*"([^"]*)"/i',$line,$v))continue;
+    $hosts=preg_split('/\s+/',strtolower(trim($v[1])));
+    if(in_array(TRAFFIC_HOST,$hosts,true)||in_array('www.'.TRAFFIC_HOST,$hosts,true)){
+     $names[]=$m[1];break;
+    }
+   }
+   fclose($f);
+  }
+ }
+ return array_values(array_unique($names));
+}
+function serverData(){
+ $stats=[];$logs=[];$root=HOME.'/tmp/awstats/';
+ $hosts=trafficHosts($root);
+ $dirs=[HOME.'/access-logs/','/etc/apache2/logs/domlogs/'.basename(HOME).'/'];
+ $diag=['linked'=>count($hosts)>1,'logsDir'=>false,'statsDir'=>@is_readable($root)||@is_readable($root.'ssl/'),'logFound'=>false,'statsFound'=>false,'unparsed'=>false];
+ foreach($dirs as $dir)if(@is_readable($dir))$diag['logsDir']=true;
+ foreach(['HTTPS'=>'-ssl_log','HTTP'=>''] as $type=>$suffix){
+  foreach($hosts as $host)foreach($dirs as $dir){
+   $file=$dir.$host.$suffix;
+   if(!@is_file($file))continue;
+   $diag['logFound']=true;
+   if(($l=recent($file))!==null){$logs[$type]=$l+['host'=>$host];break 2;}
+  }
+  foreach([date('mY'),date('mY',strtotime('first day of last month'))] as $m){
+   foreach($hosts as $host){
+    $paths=[$root."awstats$m.$host$suffix.txt"];
+    if($type==='HTTPS')array_unshift($paths,$root."ssl/awstats$m.$host.txt");
+    foreach($paths as $p){
+     if(!@is_file($p))continue;
+     $diag['statsFound']=true;
+     if(!@is_readable($p))continue;
+     if($r=report($p)){$stats[$type.' '.substr($m,0,2).'/'.substr($m,2)]=$r+['host'=>$host];break 2;}
+     $diag['unparsed']=true;
+    }
+   }
+  }
+ }
+ return ['stats'=>$stats,'logs'=>$logs,'diagnostics'=>$diag,'checked'=>time()];
 }
 function recent($file){
  $f=@fopen($file,'rb');if(!$f)return null;
@@ -211,17 +277,26 @@ function google(){
 function options(id,map){
  const el=$(id),old=el.value;el.replaceChildren(...Object.keys(map).filter(k=>map[k]).map(k=>new Option(k,k)));el.hidden=!el.length;if(map[old])el.value=old;
 }
+function missing(kind){
+ const d=data.diagnostics||{},raw=kind==='logs';
+ const title=raw?'No readable access log. ':'No AWStats data. ';
+ const mapping=d.linked?'A linked name was detected. ':'No linked name was confirmed. ';
+ if(!raw&&d.unparsed)return empty(title+'A report file exists but has no recognized daily records. Check the last update in cPanel → Metrics → AWStats.');
+ if(raw?d.logFound:d.statsFound)return empty(title+'The file exists but could not be opened. Ask Namecheap to check account read access.');
+ if(!(raw?d.logsDir:d.statsDir))return empty(title+'PHP cannot see a readable report directory. Check cPanel → Metrics → '+(raw?'Raw Access':'AWStats')+' for this site. '+mapping);
+ return empty(title+'The folder is readable but there is no matching '+(raw?'domain log':'report for this or last month')+'. '+mapping+'Check the linked domain in cPanel → Metrics → AWStats.');
+}
 function logs(){
  const l=data.logs[$('protocol').value];
- $('logs').innerHTML=l?'<p class="row">Last 30 minutes · latest log entry '+stamp(l.last)+(l.limited?' · Limited to the last 4 MB':'')+'</p>'+
+ $('logs').innerHTML=l?'<p class="row">'+esc(l.host||'chrisandandres.com')+' · Last 30 minutes · latest log entry '+stamp(l.last)+(l.limited?' · Limited to the last 4 MB':'')+'</p>'+
  cards({'Page requests':l.pages,'All requests':l.hits,'Likely bot requests':l.bots,'Other requests':l.hits-l.pages-l.bots})+
- '<div class="grid">'+list('Requested pages',Object.entries(l.paths))+list('Referring sites',Object.entries(l.refs))+'</div><p class="row">Dashboard requests excluded. Page counts cover successful HTML-like GETs after filtering common bot names. Log rotation, buffering and unrecognized bots may affect counts.</p>':empty('No readable access log. Confirm that PHP can read the domain logs under access-logs in your hosting account. AWStats may still be available.');
+ '<div class="grid">'+list('Requested pages',Object.entries(l.paths))+list('Referring sites',Object.entries(l.refs))+'</div><p class="row">Dashboard requests excluded. Page counts cover successful HTML-like GETs after filtering common bot names. Log rotation, buffering and unrecognized bots may affect counts.</p>':missing('logs');
 }
 function stats(){
  const d=data.stats[$('month').value];
- if(!d){$('stats').innerHTML=empty('No AWStats file was readable for this month or last month. Check cPanel → Metrics → AWStats for this domain.');return}
+ if(!d){$('stats').innerHTML=missing('stats');return}
  const days=d.days.slice().sort((a,b)=>a[0].localeCompare(b[0])),sum=i=>days.reduce((t,r)=>t+r[i],0);
- $('stats').innerHTML='<p class="row">Report file updated '+stamp(d.fileTime)+' · Monthly totals</p>'+cards({'Unique visitors':d.TotalUnique,'Visits':d.TotalVisits??sum(1),'Pages':sum(2),'Hits':sum(3)})+chart('Visits · latest reported dates',days)+
+ $('stats').innerHTML='<p class="row">'+esc(d.host||'chrisandandres.com')+' · Report file updated '+stamp(d.fileTime)+' · Monthly totals</p>'+cards({'Unique visitors':d.TotalUnique,'Visits':d.TotalVisits??sum(1),'Pages':sum(2),'Hits':sum(3)})+chart('Visits · latest reported dates',days)+
  '<details><summary>Daily visits, pages and hits</summary>'+days.reverse().map(([day,v,p,h])=>'<div class="line row"><b>'+esc(md(day))+'</b><span>'+fmt(v)+' visits · '+fmt(p)+' pages · '+fmt(h)+' hits</span></div>').join('')+'</details>';
 }
 async function auth(path,body){
