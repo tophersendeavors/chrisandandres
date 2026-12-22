@@ -144,6 +144,63 @@ function recent($file){
  fclose($f);arsort($refs);arsort($paths);
  return compact('hits','bots','pages','last','paths','refs')+['limited'=>$len>$cap];
 }
+
+function ownerCount($table,$query=''){
+ $token=$_SERVER['HTTP_X_OWNER_TOKEN']??'';
+ $total=null;
+ $url=PROJECT.'/rest/v1/'.$table.'?select=id&limit=1'.($query?'&'.$query:'');
+ $c=curl_init($url);
+ curl_setopt_array($c,[CURLOPT_HTTPHEADER=>['apikey: '.PUB,'Authorization: Bearer '.$token,'Prefer: count=exact'],CURLOPT_NOBODY=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>5,
+ CURLOPT_HEADERFUNCTION=>function($c,$h)use(&$total){if(preg_match('~^Content-Range: [^/]+/(\d+)\s*$~i',trim($h),$m))$total=(int)$m[1];return strlen($h);}]);
+ $ok=curl_exec($c);$status=curl_getinfo($c,CURLINFO_HTTP_CODE);curl_close($c);
+ return $ok!==false&&in_array($status,[200,206],true)?$total:null;
+}
+function supportInbox(){
+ // Only this dedicated support mailbox. Never access the owner authentication inbox.
+ $root=HOME.'/mail/chrisandandres.com/support';
+ $dirs=[$root.'/new',$root.'/cur'];
+ foreach($dirs as $dir)if(!is_dir($dir)||!is_readable($dir)||realpath($dir)!==$dir)return null;
+ $out=['total'=>0,'unread'=>0,'week'=>0,'merch'=>0,'last'=>0,'limited'=>false];
+ $cut=strtotime('today -6 days');$seen=[];
+ try{
+  foreach($dirs as $dir){
+   foreach(new DirectoryIterator($dir) as $file){
+    if($file->isDot()||$file->isLink()||!$file->isFile())continue;
+    $name=$file->getFilename();
+    if(!preg_match('/^\d{9,12}\./D',$name))continue;
+    $id=explode(':2,',$name,2)[0];if(isset($seen[$id]))continue;$seen[$id]=true;
+    if(count($seen)>10000){$out['limited']=true;break 2;}
+    $out['total']++;
+    $flags=explode(':2,',$name,2)[1]??'';
+    if(!str_contains($flags,'S'))$out['unread']++;
+    $time=(int)explode('.',$name,2)[0];if($time>$cut&&$time<=time()+300)$out['week']++;
+    if($time<=time()+300)$out['last']=max($out['last'],$time);
+    // Read only the subject header for category counts; never return sender, subject, or body.
+    $f=@fopen($file->getPathname(),'rb');if(!$f){$out['limited']=true;continue;}
+    $subject='';$found=false;$bytes=0;
+    while(!feof($f)&&$bytes<16384){
+     $line=fgets($f,2048);if($line===false)break;$bytes+=strlen($line);
+     if(trim($line)==='')break;
+     if($found){if(preg_match('/^[ \t]/',$line)){$subject.=' '.trim($line);continue;}break;}
+     if(stripos($line,'Subject:')===0){$subject=trim(substr($line,8));$found=true;}
+    }
+    fclose($f);
+    if(function_exists('iconv_mime_decode')){$decoded=@iconv_mime_decode($subject,ICONV_MIME_DECODE_CONTINUE_ON_ERROR,'UTF-8');if($decoded!==false)$subject=$decoded;}
+    if(preg_match('/^\s*(?:re:\s*)?two eras\b/iu',$subject))$out['merch']++;
+   }
+  }
+ }catch(Throwable $e){return null;}
+ return $out;
+}
+function engagement(){
+ $start=rawurlencode(date(DATE_ATOM,strtotime('today -6 days')));
+ return ['inbox'=>supportInbox(),'newsletter'=>[
+  'active'=>ownerCount('chrisandandres_subscribers','status=eq.subscribed'),
+  'total'=>ownerCount('chrisandandres_subscribers'),
+  'week'=>ownerCount('chrisandandres_subscribers','created_at=gte.'.$start)
+ ],'shopClicks'=>ownerCount('chrisandandres_shop_clicks','clicked_at=gte.'.$start)];
+}
+
 function validGA($d){
  if(!is_array($d)||($d['property']??null)!=='571064712'||!is_int($d['time']??null)||abs(time()-$d['time'])>900)return false;
  foreach(['today','week'] as $k){
@@ -176,19 +233,19 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   $key=@file_get_contents($keyfile);if(strlen((string)$key)!==64)reply(['error'=>'Cannot initialize Google sync.'],503);
   reply(['key'=>$key]);
  }
- reply(serverData()+['ga'=>json_decode(@file_get_contents($datafile)?:'null',true)]);
+ reply(serverData()+['ga'=>json_decode(@file_get_contents($datafile)?:'null',true),'engagement'=>engagement()]);
 }
 ?>
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Traffic · Chris & Andrés</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner dashboard · Chris & Andrés</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f4ee;color:#30233c;font:15px/1.5 system-ui,sans-serif}main{width:min(1100px,92%);margin:auto;padding-bottom:60px}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d9d3cf}b.brand{font: bold 23px Georgia}i{color:#cd5146}h1,h2,h3,p{margin:0}h1{font:clamp(36px,5vw,56px) Georgia;letter-spacing:-2px}h2{font:28px Georgia}h3{font-size:16px;margin-bottom:12px}p,small{color:#675f6c}small{font-size:13px}section{margin:28px 0}.panel,article,details{background:#fffefa;border:1px solid #e3ddd5;border-radius:19px;padding:22px;min-width:0}button,select,input{font:inherit;border:1px solid #d8d1ca;padding:10px 15px;border-radius:12px;color:inherit;background:white;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#be5048}button.primary,button[aria-pressed=true]{background:#382743;color:white;border-color:#382743}button:disabled{opacity:.6}.grid,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cards b{display:block;font-size:clamp(25px,4vw,38px);letter-spacing:-1px}.cards article:first-child{background:#382743;color:white}.cards article:first-child small{color:#ffe1d7}.row{margin:12px 0;overflow-wrap:anywhere}.bar{height:6px;background:#f3eee8;border-radius:6px;margin-top:5px}.bar div{height:100%;border-radius:6px;background:#ce6053}.server .bar div{background:#378277}.chart{display:flex;align-items:end;gap:3%;height:165px}.col{flex:1;text-align:center;font-size:12px}.col div{background:#dd7466;border-radius:6px 6px 2px 2px;margin:5px auto;max-width:64px}.server .col div{background:#398077}.pill{background:#e1eee7;color:#21594c;padding:6px 12px;border-radius:16px;font-size:13px}.warn{background:#ffecd3;color:#884112}.intro{margin:36px 0 25px}.intro p{margin-top:6px}.empty{margin-top:14px}summary{cursor:pointer;font-weight:600}details{margin-top:15px}li{margin:9px 0}a{color:#853832}#login{max-width:450px;margin:11vh auto}#login>*{margin-bottom:15px;width:100%}#login input{text-align:center}#err{color:#973c30;margin-top:12px}nav{gap:6px}footer{margin-top:24px} [hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#f7f4ee;color:#30233c;font:15px/1.5 system-ui,sans-serif}main{width:min(1100px,92%);margin:auto;padding-bottom:60px}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d9d3cf}b.brand{font: bold 23px Georgia}i{color:#cd5146}h1,h2,h3,p{margin:0}h1{font:clamp(36px,5vw,56px) Georgia;letter-spacing:-2px}h2{font:28px Georgia}h3{font-size:16px;margin-bottom:12px}p,small{color:#675f6c}small{font-size:13px}section{margin:28px 0}.panel,article,details{background:#fffefa;border:1px solid #e3ddd5;border-radius:19px;padding:22px;min-width:0}button,select,input{font:inherit;border:1px solid #d8d1ca;padding:10px 15px;border-radius:12px;color:inherit;background:white;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#be5048}button.primary,button[aria-pressed=true]{background:#382743;color:white;border-color:#382743}button:disabled{opacity:.6}.grid,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cards b{display:block;font-size:clamp(25px,4vw,38px);letter-spacing:-1px}.cards article:first-child{background:#382743;color:white}.cards article:first-child small{color:#ffe1d7}.row{margin:12px 0;overflow-wrap:anywhere}.bar{height:6px;background:#f3eee8;border-radius:6px;margin-top:5px}.bar div{height:100%;border-radius:6px;background:#ce6053}.server .bar div{background:#378277}.chart{display:flex;align-items:end;gap:3%;height:165px}.col{flex:1;text-align:center;font-size:12px}.col div{background:#dd7466;border-radius:6px 6px 2px 2px;margin:5px auto;max-width:64px}.server .col div{background:#398077}.pill{background:#e1eee7;color:#21594c;padding:6px 12px;border-radius:16px;font-size:13px}.warn{background:#ffecd3;color:#884112}.intro{margin:36px 0 25px}.intro p{margin-top:6px}.empty{margin-top:14px}summary{cursor:pointer;font-weight:600}details{margin-top:15px}li{margin:9px 0}a{color:#853832}#engagement .cards{grid-template-columns:repeat(2,minmax(0,1fr))}#engagement .cards article{padding:12px;border-radius:12px}#engagement .cards b{font-size:clamp(21px,3vw,28px)}#login{max-width:450px;margin:11vh auto}#login>*{margin-bottom:15px;width:100%}#login input{text-align:center}#err{color:#973c30;margin-top:12px}nav{gap:6px}footer{margin-top:24px} [hidden]{display:none!important}
 @media(max-width:700px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}article,.panel,details{padding:15px}.line{gap:8px}.cards,.grid{gap:9px}button,select{font-size:14px;padding:10px}h2{font-size:24px}}
 </style>
 <main><header><b class="brand">Chris <i>&amp;</i> Andrés</b><nav id="actions" hidden><button id="refresh" class="primary">↻ Refresh</button><button id="logout">Sign out</button></nav></header>
 <p role="alert" id="err"></p>
 <form class="panel" id="login" method="post">
 <small>CHRISANDANDRES.COM · OWNER ACCESS</small>
-<h1>Site traffic</h1>
+<h1>Owner command center</h1>
 <label for="account">Owner email</label>
 <input id="account" type="email" autocomplete="username" value="<?=OWNER?>" readonly>
 <label for="password">Chris &amp; Andrés account password</label>
@@ -196,8 +253,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 <button class="primary" type="submit" id="verify">Sign in</button>
 <p>Use your existing Chris &amp; Andrés site password.</p>
 </form>
-<div id="dashboard" hidden><div class="intro"><h1>Site traffic</h1><p id="checked"></p></div>
-<section><div class="line"><h2>Google Analytics</h2><nav><button id="today" aria-pressed="true">Today</button><button id="week" aria-pressed="false">Last 7 days</button></nav></div>
+<div id="dashboard" hidden><div class="intro"><h1>Owner command center</h1><p id="checked"></p></div>
+<section id="activity"><div class="line"><h2>Messages &amp; community</h2><span class="pill">Private · owner only</span></div><div id="engagement"></div></section><section><div class="line"><h2>Google Analytics</h2><nav><button id="today" aria-pressed="true">Today</button><button id="week" aria-pressed="false">Last 7 days</button></nav></div>
 <div id="google"></div>
 <details id="setup"><summary>Connect Google Analytics</summary>
 <p>One-time setup for property 571064712. The script sends summary counts every 15 minutes. Keep your script private because it contains a write-only key.</p>
@@ -264,6 +321,18 @@ function chart(title,rows){
  return '<article class="empty"><h3>'+title+'</h3><div class="chart">'+rows.slice(-7).map(([d,v])=>'<div class="col">'+fmt(v)+'<div style="height:'+Math.round(108*v/max)+'px"></div>'+esc(md(d))+'</div>').join('')+'</div></article>';
 }
 const empty=s=>'<article class="empty"><p>'+s+'</p></article>';
+function engagement(){
+ const e=data.engagement||{},m=e.inbox,n=e.newsletter||{};
+ $('engagement').innerHTML='<div class="grid"><article><h3>Support inbox</h3><small>support@chrisandandres.com · Current Inbox only</small>'+
+ (m?cards({'Unread':m.unread,'Inbox messages':m.total,'Received · 7 days':m.week,'Two Eras subjects':m.merch})+'<p class="row">Latest delivery '+stamp(m.last)+(m.limited?' · Partial count or unreadable header':'')+'. Includes general mail and possible spam; excludes moved or deleted messages.</p>':'<p class="row">Mailbox data is not readable from this server. No count is reported.</p>')+
+ '<p><a href="https://webmail.chrisandandres.com/" target="_blank" rel="noopener noreferrer">Open webmail</a></p></article>'+
+ '<article><h3>Newsletter · Vegan Life Together</h3><small>Live Supabase subscriber records</small>'+cards({'Active subscribers':n.active,'New records · 7 days':n.week,'Total records':n.total})+
+ '<p class="row"><a href="/newsletter-admin.html">Manage subscribers &amp; campaigns</a></p></article></div>'+
+ '<div class="grid"><article><h3>Shopping interest</h3>'+cards({'Vegan shop clicks · 7 days':e.shopClicks})+'<p class="row">Outbound retailer clicks are not sales. Two Eras email inquiries are counted in the support inbox.</p></article>'+
+ '<article><h3>Contributions &amp; orders</h3><p>PayPal completed payments are not connected yet. Two Eras is a collection preview without checkout. No revenue estimates are shown.</p></article></div>'+
+ '<p class="row"><a href="/two-eras/">Two Eras</a> · <a href="/videos/">Video library</a> · <a href="/support/">Support page</a></p>';
+}
+
 function google(){
  for(const k of ['week','today'])$(k).setAttribute('aria-pressed',String(k===period));
  const g=data.ga;
@@ -323,7 +392,7 @@ async function refresh(){
  if(loading||!session)return;loading=true;$('refresh').disabled=true;
  try{
   data=await request('read');$('err').textContent='';
-  options('protocol',data.logs);options('month',data.stats);google();logs();stats();
+  options('protocol',data.logs);options('month',data.stats);engagement();google();logs();stats();
   $('checked').textContent='chrisandandres.com · Checked '+stamp(data.checked)+' · Checks every 5 minutes while open';
   $('login').hidden=true;$('dashboard').hidden=$('actions').hidden=false;
  }catch(e){$('err').textContent='Could not refresh. '+e.message+' Any displayed data is from the previous check.'}
