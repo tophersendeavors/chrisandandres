@@ -4,21 +4,22 @@ cd "$(dirname "$0")"
 personal=/home/soluykqf/chrisandandres.com
 test -d "$personal"
 test "$(realpath "$personal")" = "$personal"
+if command -v php >/dev/null; then php -l traffic.php; else echo "PHP CLI required for safe dashboard release"; exit 1; fi
 stamp="$(date +%Y%m%d-%H%M%S)"
 backup="/home/soluykqf/deploy-backups/chrisandandres.com/personal-$stamp"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 unzip -q chrisandandres-personal-release.zip 'assets/personal-v2/*' -d "$stage"
-for f in index.html videos/index.html privacy/index.html ca-analytics.js sitemap.xml assets/personal-v2/styles.css assets/personal-v2/app.js; do test -s "$f"; done
+for f in traffic.php index.html videos/index.html privacy/index.html ca-analytics.js sitemap.xml assets/personal-v2/styles.css assets/personal-v2/app.js; do test -s "$f"; done
 for f in hero.jpg story.jpg featured.mp4 featured-poster.jpg tiktok-1.jpg tiktok-2.jpg tiktok-3.jpg stroll.webp two-eras-collection.webp two-eras-logo.webp two-eras-vintage.webp; do test -s "$stage/assets/personal-v2/$f"; done
 mkdir -p "$backup" "$personal/assets/personal-v2" "$personal/videos" "$personal/privacy"
-for f in index.html videos/index.html privacy/index.html ca-analytics.js sitemap.xml; do
+for f in traffic.php index.html videos/index.html privacy/index.html ca-analytics.js sitemap.xml; do
  if [ -f "$personal/$f" ]; then mkdir -p "$backup/$(dirname "$f")"; cp -p "$personal/$f" "$backup/$f"; fi
 done
 if [ -d "$personal/assets/personal-v2" ]; then cp -a "$personal/assets/personal-v2" "$backup/"; fi
 cp -a "$stage/assets/personal-v2/." "$personal/assets/personal-v2/"
 cp assets/personal-v2/{styles.css,app.js} "$personal/assets/personal-v2/"
-for f in ca-analytics.js privacy/index.html videos/index.html sitemap.xml index.html; do
+for f in traffic.php ca-analytics.js privacy/index.html videos/index.html sitemap.xml index.html; do
  cp "$f" "$personal/$f.tmp-$stamp"
  mv "$personal/$f.tmp-$stamp" "$personal/$f"
 done
