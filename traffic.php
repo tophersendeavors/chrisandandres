@@ -326,7 +326,7 @@ function engagement(){
  $('engagement').innerHTML='<div class="grid"><article><h3>Support inbox</h3><small>support@chrisandandres.com · Current Inbox only</small>'+
  (m?cards({'Unread':m.unread,'Inbox messages':m.total,'Received · 7 days':m.week,'Two Eras subjects':m.merch})+'<p class="row">Latest delivery '+stamp(m.last)+(m.limited?' · Partial count or unreadable header':'')+'. Includes general mail and possible spam; excludes moved or deleted messages.</p>':'<p class="row">Mailbox data is not readable from this server. No count is reported.</p>')+
  '<p><a href="https://webmail.chrisandandres.com/" target="_blank" rel="noopener noreferrer">Open webmail</a></p></article>'+
- '<article><h3>Newsletter · Vegan Life Together</h3><small>Live Supabase subscriber records</small>'+cards({'Active subscribers':n.active,'New records · 7 days':n.week,'Total records':n.total})+
+ '<article><h3>Newsletter · Chris &amp; Andrés + Vegan Life Together</h3><small>Shared list · live Supabase records</small>'+cards({'Active subscribers':n.active,'New records · 7 days':n.week,'Total records':n.total})+
  '<p class="row"><a href="/newsletter-admin.html">Manage subscribers &amp; campaigns</a></p></article></div>'+
  '<div class="grid"><article><h3>Shopping interest</h3>'+cards({'Vegan shop clicks · 7 days':e.shopClicks})+'<p class="row">Outbound retailer clicks are not sales. Two Eras email inquiries are counted in the support inbox.</p></article>'+
  '<article><h3>Contributions &amp; orders</h3><p>PayPal completed payments are not connected yet. Two Eras is a collection preview without checkout. No revenue estimates are shown.</p></article></div>'+
