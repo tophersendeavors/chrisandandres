@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two Eras by Chris &amp; Andrés | The first collection</title>
-<meta name="description" content="Meet Two Eras by Chris &amp; Andrés. Shop our matching Vintage tees for $29.95 each. Preview upcoming designs.">
+<meta name="description" content="Meet Two Eras by Chris &amp; Andrés. Shop matching graphic tees, our signature hoodie and the Just Five More Minutes coffee mug.">
 <link rel="canonical" href="https://chrisandandres.com/two-eras/">
 <meta property="og:image" content="https://chrisandandres.com/two-eras/vintage.webp">
 <meta property="og:title" content="Two Eras by Chris &amp; Andrés">
@@ -17,7 +17,6 @@
 .grid article{display:flex;flex-direction:column;min-width:0}
 .grid .product{margin-bottom:auto}
 .grid .cta{margin-top:14px;padding:11px 6px;font-size:14px}
-.grid .soon{margin-top:14px;font-size:14px;color:#745d50;font-weight:600}
 .offer{background:#30211f;color:#fff3df;text-align:center;margin:0;padding:12px 5vw;font-size:15px;text-wrap:balance}
 .offer span{display:block;font-size:13px}
 .detail small{color:var(--red)}
@@ -72,9 +71,9 @@ dialog{width:min(92vw,865px);padding:0;border:none;border-radius:16px;background
 <div class="copy"><small data-es="Por Chris y Andrés">By Chris &amp; Andrés</small>
 <h1><span data-es="Otras décadas.">Different decades.</span><br><em><span data-es="El mismo amor.">Same love.</span><svg viewBox="0 0 300 15" preserveAspectRatio="none" aria-hidden="true"><path fill="#e74732" d="M1 12Q120 -8 295 8Q305 12 293 12Q140 4 8 15Z"/></svg></em></h1>
 <p data-es="Nos llevamos 32 años y compartimos el mismo sentido del humor. Ahora llevamos nuestras bromas favoritas en la camiseta.">We’re 32 years apart and share the same sense of humor. Now we wear our favorite inside jokes.</p>
-<a class="cta" id="browse" href="#collection"><span data-es="Comprar camisetas">Shop the tees</span> <span aria-hidden="true">↓</span></a></div>
+<a class="cta" id="browse" href="#collection"><span data-es="Comprar la colección">Shop the collection</span> <span aria-hidden="true">↓</span></a></div>
 <figure><img src="vintage.webp" alt="Matching Apparently I’m Vintage and I Collect Vintage tees" fetchpriority="high"><figcaption data-es="Modelos generados con IA">AI-generated models</figcaption></figure></section>
-<p class="offer"><strong data-es="Ya a la venta · Camisetas Vintage a US$29.95 cada una">Now available · Vintage tees $29.95 each</strong><span data-es="Envío estándar gratis en EE. UU. para estas camisetas. Descuento automático de hasta US$4.95 por artículo en todo el mundo.">Free U.S. standard shipping on these tees. Up to $4.95 off shipping per item worldwide, applied automatically.</span></p>
+<p class="offer"><strong data-es="Ya a la venta · Camisetas a US$29.95 cada una">Now available · Tees $29.95 each</strong><span data-es="Envío estándar gratis en EE. UU. para las camisetas. Descuento automático de hasta US$4.95 por artículo en todo el mundo.">Free U.S. standard shipping on tees. Up to $4.95 off shipping per item worldwide, applied automatically.</span></p>
 <section id="collection"><div class="head"><h2 id="heading"></h2><div class="filters"></div></div>
 <div class="grid"></div><p id="status" class="sub" aria-live="polite"></p></section>
 <section id="story"><small>Los Angeles &nbsp; / &nbsp; Lima</small><h2 data-es="Dos corazones, dos voces.">Two hearts, two voices.</h2>
@@ -87,14 +86,18 @@ const $=s=>document.querySelector(s),modal=$('dialog'),saved=$('#saved');
 const items=[
  ['type','Apparently I’m Vintage','I’m his type. Apparently I’m vintage.',1,'Natural','Natural','100% 0',1],
  ['taste','I Collect Vintage','I have expensive taste. I collect vintage.',1,'Natural','Natural','0 100%',0],
- ['playlist','Same Playlist','Different decades. Same playlist.',1,'Ivory','Marfil','0 0'],
- ['signature','Two Eras','Two Eras',2,'Espresso','Café','100% 100%'],
- ['five','Five More Minutes','Just five more minutes.',3,'Cream & red','Crema y rojo','center']];
+ ['playlist','Same Playlist','Different decades. Same playlist.',1,'Natural','Natural','0 0'],
+ ['signature','Two Eras Signature','Two Eras',2,'Dark Chocolate','Chocolate oscuro','100% 100%'],
+ ['five','Five More Minutes','Just five more minutes.',3,'White & red','Blanco y rojo','center']];
 let es=new URLSearchParams(location.search).get('lang'),likes=new Set(),filter=0;
 try{es=es||sessionStorage.getItem('ca-lang');likes=new Set(JSON.parse(localStorage.getItem('te-likes')||'[]').filter(id=>items.some(i=>i[0]===id)))}catch{}
 es=es==='es';
 const t=(en,sp)=>es?sp:en, category=i=>[['',''],['Tee','Camiseta'],['Hoodie','Sudadera'],['Mug','Taza']][i][+es];
-const listings={type:'36591068',taste:'36592592'};
+const listings={type:'36591068',taste:'36592592',playlist:'36595709',signature:'36595102',five:'36595409'};
+function price(id){
+ if(id==='five')return t('From $19.95','Desde US$19.95');
+ return t('$','US$')+(id==='signature'?'54.95':'29.95');
+}
 function shopLink(link,id){
  const product=listings[id];
  link.href='https://two-eras.printify.me/product/'+product;
@@ -122,11 +125,9 @@ function draw(){
  let a=document.createElement('article');
  a.innerHTML='<button class="product"><span class="photo"></span><b></b><span class="sub"></span></button><button class="heart">'+saved.firstElementChild.outerHTML+'</button>';
  photo(a.querySelector('.photo'),i);a.querySelector('b').textContent=title;a.querySelector('.sub').textContent=category(kind)+' · '+t(en,sp);
- const action=document.createElement(listings[id]?'a':'span');
- if(listings[id]){
-  a.querySelector('.sub').textContent+=t(' · $29.95',' · US$29.95');
-  action.className='cta';shopLink(action,id);
- }else{action.className='soon';action.textContent=t('Coming soon','Próximamente')}
+ const action=document.createElement('a');
+ a.querySelector('.sub').textContent+=' · '+price(id);
+ action.className='cta';shopLink(action,id);
  a.insertBefore(action,a.lastChild);
  a.firstChild.onclick=()=>detail(i);
  let heart=a.lastChild;heart.ariaLabel=t('Favorite ','Favorito ')+title;heart.ariaPressed=String(likes.has(id));
@@ -139,17 +140,11 @@ function detail(i){
  photo($('.detail .photo'),i);$('#name').textContent=title;
  $('#description').textContent=category(kind)+' · '+t(en,sp)+' — “'+line+'”';
  const ask=$('#ask');
- if(listings[id]){
-  $('#availability').textContent=t('Now available · $29.95','Ya a la venta · US$29.95');
-  $('#terms').textContent=t('Sold separately. Choose your size and check out on Printify. Free U.S. standard shipping (up to $4.95 per tee).','Se vende por separado. Elige tu talla y paga en Printify. Envío estándar gratis en EE. UU. (hasta US$4.95 por camiseta).');
-  shopLink(ask,id);
- }else{
-  $('#availability').textContent=t('Coming soon','Próximamente');
-  $('#terms').textContent=t('This design is not yet available to order.','Este diseño aún no está a la venta.');
-  ask.textContent=t('Ask about this item ↗','Consultar por email ↗');
-  ask.onclick=null;ask.removeAttribute('target');ask.removeAttribute('aria-label');
-  $('#ask').href='mailto:support@chrisandandres.com?subject='+encodeURIComponent('Two Eras — '+title+' '+category(kind))+'&body='+encodeURIComponent(t('Hi Chris and Andrés! When will this item be available?','¡Hola, Chris y Andrés! ¿Cuándo estará disponible este producto?'));
- }
+ $('#availability').textContent=t('Now available · ','Ya a la venta · ')+price(id);
+ $('#terms').textContent=kind===1
+  ? t('Sold separately. Choose your size and check out on Printify. Free U.S. standard shipping (up to $4.95 per tee).','Se vende por separado. Elige tu talla y paga en Printify. Envío estándar gratis en EE. UU. (hasta US$4.95 por camiseta).')
+  : (kind===3?t('Choose 11 oz or 15 oz. ','Elige 11 oz o 15 oz. '):t('Choose your size. ','Elige tu talla. '))+t('Check out on Printify. Shipping is calculated at checkout.','Paga en Printify. El envío se calcula al finalizar la compra.');
+ shopLink(ask,id);
  let link=$('#related');link.hidden=mate==null;link.style.display=link.hidden?'none':'block';link.textContent=t('View the matching tee →','Ver la camiseta a juego →');link.onclick=()=>detail(mate);
  if(!modal.open)modal.showModal();modal.scrollTop=0;$('#close').focus({preventScroll:true});
 }
