@@ -2,13 +2,26 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two Eras by Chris &amp; Andrés | The first collection</title>
-<meta name="description" content="Meet Two Eras by Chris &amp; Andrés. Preview our matching Vintage tees, Same Playlist tee, signature hoodie and coffee mug.">
+<meta name="description" content="Meet Two Eras by Chris &amp; Andrés. Shop our matching Vintage tees for $29.95 each. Preview upcoming designs.">
 <link rel="canonical" href="https://chrisandandres.com/two-eras/">
 <meta property="og:image" content="https://chrisandandres.com/two-eras/vintage.webp">
 <meta property="og:title" content="Two Eras by Chris &amp; Andrés">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<script defer src="/ca-analytics.js?v=20261221"></script>
 <style>
+.hero figure{margin:0;position:relative;min-height:0}
+.hero figure img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero figcaption{position:absolute;bottom:10px;right:10px;background:#30211fee;color:white;font-size:13px;padding:5px 10px;border-radius:5px}
+@media(max-width:740px){.hero figure{aspect-ratio:1.55}.hero figure img{object-position:50% 32%}}
+.grid article{display:flex;flex-direction:column;min-width:0}
+.grid .product{margin-bottom:auto}
+.grid .cta{margin-top:14px;padding:11px 6px;font-size:14px}
+.grid .soon{margin-top:14px;font-size:14px;color:#745d50;font-weight:600}
+.offer{background:#30211f;color:#fff3df;text-align:center;margin:0;padding:12px 5vw;font-size:15px;text-wrap:balance}
+.offer span{display:block;font-size:13px}
+.detail small{color:var(--red)}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
 body{margin:0;background:#fffbf4;color:#30211f;font:16px 'DM Sans',Arial,sans-serif;--red:#bf321c}
 a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
@@ -59,20 +72,21 @@ dialog{width:min(92vw,865px);padding:0;border:none;border-radius:16px;background
 <div class="copy"><small data-es="Por Chris y Andrés">By Chris &amp; Andrés</small>
 <h1><span data-es="Otras décadas.">Different decades.</span><br><em><span data-es="El mismo amor.">Same love.</span><svg viewBox="0 0 300 15" preserveAspectRatio="none" aria-hidden="true"><path fill="#e74732" d="M1 12Q120 -8 295 8Q305 12 293 12Q140 4 8 15Z"/></svg></em></h1>
 <p data-es="Nos llevamos 32 años y compartimos el mismo sentido del humor. Ahora llevamos nuestras bromas favoritas en la camiseta.">We’re 32 years apart and share the same sense of humor. Now we wear our favorite inside jokes.</p>
-<a class="cta" id="browse" href="#collection"><span data-es="Ver la colección">Explore the collection</span> <span aria-hidden="true">↓</span></a></div>
-<img src="vintage.webp" alt="Matching I’m His Type and Expensive Taste tees" fetchpriority="high"></section>
+<a class="cta" id="browse" href="#collection"><span data-es="Comprar camisetas">Shop the tees</span> <span aria-hidden="true">↓</span></a></div>
+<figure><img src="vintage.webp" alt="Matching Apparently I’m Vintage and I Collect Vintage tees" fetchpriority="high"><figcaption data-es="Modelos generados con IA">AI-generated models</figcaption></figure></section>
+<p class="offer"><strong data-es="Ya a la venta · Camisetas Vintage a US$29.95 cada una">Now available · Vintage tees $29.95 each</strong><span data-es="Envío estándar gratis en EE. UU. para estas camisetas. Descuento automático de hasta US$4.95 por artículo en todo el mundo.">Free U.S. standard shipping on these tees. Up to $4.95 off shipping per item worldwide, applied automatically.</span></p>
 <section id="collection"><div class="head"><h2 id="heading"></h2><div class="filters"></div></div>
 <div class="grid"></div><p id="status" class="sub" aria-live="polite"></p></section>
 <section id="story"><small>Los Angeles &nbsp; / &nbsp; Lima</small><h2 data-es="Dos corazones, dos voces.">Two hearts, two voices.</h2>
 <p data-es="Somos Chris y Andrés. Uno de nosotros dice que es vintage. El otro dice que tiene gustos caros. Las dos comillas de nuestro logo son corazones, uno por cada voz que cuenta nuestra historia.">We’re Chris and Andrés. One of us says he’s vintage. The other says he has expensive taste. Look closely at the quotation marks in our logo. They’re two hearts, one for each of us telling our side of the story.</p>
 <a href="/#story" data-es="Conoce nuestra historia ↗">Read our story ↗</a></section></main>
 <footer><a href="/">Chris &amp; Andrés</a><a href="mailto:support@chrisandandres.com" data-es="Contacto">Contact</a><a href="/privacy/" data-es="Privacidad">Privacy</a><a href="/terms/" data-es="Términos">Terms</a></footer>
-<dialog aria-labelledby="name"><button id="close">×</button><div class="detail"><span class="photo"></span><div><small data-es="Avance de la colección">Collection preview</small><h3 id="name"></h3><p id="description"></p><p class="sub" data-es="El diseño es una muestra. Aún no se aceptan pedidos.">Design mockup. Orders are not open yet.</p><a class="cta" id="ask" data-es="Consultar por email ↗">Ask about this item ↗</a><button id="related"></button></div></div></dialog>
+<dialog aria-labelledby="name"><button id="close">×</button><div class="detail"><span class="photo"></span><div><small id="availability"></small><h3 id="name"></h3><p id="description"></p><p class="sub" id="terms"></p><a class="cta" id="ask"></a><button id="related"></button></div></div></dialog>
 <script>
 const $=s=>document.querySelector(s),modal=$('dialog'),saved=$('#saved');
 const items=[
- ['type','I’m His Type','I’m his type. Apparently I’m vintage.',1,'Vanilla','Vainilla','100% 0',1],
- ['taste','Expensive Taste','I have expensive taste. I collect vintage.',1,'Sand','Arena','0 100%',0],
+ ['type','Apparently I’m Vintage','I’m his type. Apparently I’m vintage.',1,'Natural','Natural','100% 0',1],
+ ['taste','I Collect Vintage','I have expensive taste. I collect vintage.',1,'Natural','Natural','0 100%',0],
  ['playlist','Same Playlist','Different decades. Same playlist.',1,'Ivory','Marfil','0 0'],
  ['signature','Two Eras','Two Eras',2,'Espresso','Café','100% 100%'],
  ['five','Five More Minutes','Just five more minutes.',3,'Cream & red','Crema y rojo','center']];
@@ -80,6 +94,21 @@ let es=new URLSearchParams(location.search).get('lang'),likes=new Set(),filter=0
 try{es=es||sessionStorage.getItem('ca-lang');likes=new Set(JSON.parse(localStorage.getItem('te-likes')||'[]').filter(id=>items.some(i=>i[0]===id)))}catch{}
 es=es==='es';
 const t=(en,sp)=>es?sp:en, category=i=>[['',''],['Tee','Camiseta'],['Hoodie','Sudadera'],['Mug','Taza']][i][+es];
+const listings={type:'36591068',taste:'36592592'};
+function shopLink(link,id){
+ const product=listings[id];
+ link.href='https://two-eras.printify.me/product/'+product;
+ link.target='_blank';link.rel='noopener';
+ link.textContent=t('Shop now ↗','Comprar ↗');
+ link.setAttribute('aria-label',link.textContent+' · '+items.find(item=>item[0]===id)[1]);
+ link.onclick=()=>{
+  try{
+   if(localStorage.getItem('ca-analytics-v1')!=='yes'||!Array.isArray(window.dataLayer))return;
+   function gtag(){window.dataLayer.push(arguments)}
+   gtag('event','two_eras_product_click',{product_id:product,product_name:items.find(item=>item[0]===id)[1],language:document.documentElement.lang,link_url:link.href});
+  }catch{}
+ };
+}
 function photo(el,i){el.style.backgroundPosition=items[i][6];el.style.backgroundImage=i===4?'url(mug.webp)':'';el.style.backgroundSize=i===4?'cover':''}
 function draw(){
  $('#heading').textContent=filter===-1?t('Your favorites','Tus favoritos'):t('The first collection','La primera colección');
@@ -93,17 +122,34 @@ function draw(){
  let a=document.createElement('article');
  a.innerHTML='<button class="product"><span class="photo"></span><b></b><span class="sub"></span></button><button class="heart">'+saved.firstElementChild.outerHTML+'</button>';
  photo(a.querySelector('.photo'),i);a.querySelector('b').textContent=title;a.querySelector('.sub').textContent=category(kind)+' · '+t(en,sp);
+ const action=document.createElement(listings[id]?'a':'span');
+ if(listings[id]){
+  a.querySelector('.sub').textContent+=t(' · $29.95',' · US$29.95');
+  action.className='cta';shopLink(action,id);
+ }else{action.className='soon';action.textContent=t('Coming soon','Próximamente')}
+ a.insertBefore(action,a.lastChild);
  a.firstChild.onclick=()=>detail(i);
  let heart=a.lastChild;heart.ariaLabel=t('Favorite ','Favorito ')+title;heart.ariaPressed=String(likes.has(id));
  heart.onclick=()=>{likes.has(id)?likes.delete(id):likes.add(id);try{localStorage.setItem('te-likes',JSON.stringify([...likes]))}catch{}let n=[...$('.grid').children].indexOf(a);draw();($('.grid').children[n]?.lastChild||saved).focus({preventScroll:true})};
  $('.grid').append(a)});
- $('#status').textContent=filter===-1&&!likes.size?t('Tap a heart to save a design on this device.','Toca un corazón para guardar un diseño en este dispositivo.'):t('Collection preview · These designs are coming soon. Select one to ask about availability.','Avance de la colección · Próximamente. Elige un diseño para consultar su disponibilidad.');
+ $('#status').textContent=filter===-1&&!likes.size?t('Tap a heart to save a design on this device.','Toca un corazón para guardar un diseño en este dispositivo.'):'';
 }
 function detail(i){
  let [id,title,line,kind,en,sp,pos,mate]=items[i];
  photo($('.detail .photo'),i);$('#name').textContent=title;
  $('#description').textContent=category(kind)+' · '+t(en,sp)+' — “'+line+'”';
- $('#ask').href='mailto:support@chrisandandres.com?subject='+encodeURIComponent('Two Eras — '+title+' '+category(kind))+'&body='+encodeURIComponent(t('Hi Chris and Andrés! When will this item be available?','¡Hola, Chris y Andrés! ¿Cuándo estará disponible este producto?'));
+ const ask=$('#ask');
+ if(listings[id]){
+  $('#availability').textContent=t('Now available · $29.95','Ya a la venta · US$29.95');
+  $('#terms').textContent=t('Sold separately. Choose your size and check out on Printify. Free U.S. standard shipping (up to $4.95 per tee).','Se vende por separado. Elige tu talla y paga en Printify. Envío estándar gratis en EE. UU. (hasta US$4.95 por camiseta).');
+  shopLink(ask,id);
+ }else{
+  $('#availability').textContent=t('Coming soon','Próximamente');
+  $('#terms').textContent=t('This design is not yet available to order.','Este diseño aún no está a la venta.');
+  ask.textContent=t('Ask about this item ↗','Consultar por email ↗');
+  ask.onclick=null;ask.removeAttribute('target');ask.removeAttribute('aria-label');
+  $('#ask').href='mailto:support@chrisandandres.com?subject='+encodeURIComponent('Two Eras — '+title+' '+category(kind))+'&body='+encodeURIComponent(t('Hi Chris and Andrés! When will this item be available?','¡Hola, Chris y Andrés! ¿Cuándo estará disponible este producto?'));
+ }
  let link=$('#related');link.hidden=mate==null;link.style.display=link.hidden?'none':'block';link.textContent=t('View the matching tee →','Ver la camiseta a juego →');link.onclick=()=>detail(mate);
  if(!modal.open)modal.showModal();modal.scrollTop=0;$('#close').focus({preventScroll:true});
 }
@@ -112,7 +158,7 @@ function render(){
  document.documentElement.lang=es?'es':'en';
  document.querySelectorAll('[data-es]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=es?el.dataset.es:el.dataset.en});
  $('#language').textContent=t('ES','EN');$('#language').ariaLabel=t('Español','English');$('#close').ariaLabel=t('Close','Cerrar');
- $('.hero>img').alt=t('Matching I’m His Type and Expensive Taste tees','Camisetas a juego I’m His Type y Expensive Taste');
+ $('.hero img').alt=t('Matching Apparently I’m Vintage and I Collect Vintage tees','Camisetas a juego Apparently I’m Vintage y I Collect Vintage');
  draw();
 }
 $('#language').onclick=()=>{es=!es;render();try{sessionStorage.setItem('ca-lang',document.documentElement.lang)}catch{}};
