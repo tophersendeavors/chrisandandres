@@ -100,7 +100,7 @@ function price(id){
 }
 function shopLink(link,id){
  const product=listings[id];
- link.href='https://two-eras.printify.me/product/'+product;
+ link.href='https://shop.chrisandandres.com/product/'+product;
  link.target='_blank';link.rel='noopener';
  link.textContent=t('Shop now ↗','Comprar ↗');
  link.setAttribute('aria-label',link.textContent+' · '+items.find(item=>item[0]===id)[1]);
