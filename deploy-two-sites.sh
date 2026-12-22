@@ -9,7 +9,7 @@ stamp="$(date +%Y%m%d-%H%M%S)"
 test -d "$personal"
 test -d "$vegan"
 test "$(realpath "$personal")" != "$(realpath "$vegan")"
-for f in traffic.php two-eras/index.html two-eras/mug.webp two-eras/logo.webp two-eras/vintage.webp two-eras/collection.webp index.html plant-based.html shop/index.html support/index.html burger-recipe.html burgers.html vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml legacy/vegan-home.html legacy/vegan-shop.html legacy/vegan-burger.html legacy/vegan-burgers.html; do test -f "$f"; done
+for f in assets/personal-v2/coastal-header.webp traffic.php two-eras/index.html two-eras/mug.webp two-eras/logo.webp two-eras/vintage.webp two-eras/collection.webp index.html plant-based.html shop/index.html support/index.html burger-recipe.html burgers.html vegan-site/site.webmanifest vegan-site/robots.txt vegan-site/sitemap.xml legacy/vegan-home.html legacy/vegan-shop.html legacy/vegan-burger.html legacy/vegan-burgers.html; do test -f "$f"; done
 for site in "$personal" "$vegan"; do
   name="$(basename "$site")"
   mkdir -p "$backup/$name/$stamp"
@@ -52,6 +52,8 @@ cp legacy/vegan-home.html "$personal/plant-based.html"
 cp legacy/vegan-shop.html "$personal/shop/index.html"
 cp legacy/vegan-burger.html "$personal/burger-recipe.html"
 cp legacy/vegan-burgers.html "$personal/burgers.html"
+mkdir -p "$personal/assets/personal-v2"
+cp assets/personal-v2/coastal-header.webp "$personal/assets/personal-v2/coastal-header.webp"
 publish_public_page index.html
 
 # The owner traffic panel runs on the personal domain only.
