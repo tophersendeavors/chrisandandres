@@ -10,7 +10,7 @@ backup="/home/soluykqf/deploy-backups/chrisandandres.com/personal-$stamp"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 unzip -q chrisandandres-personal-release.zip 'assets/personal-v2/*' -d "$stage"
-for f in two-eras/index.html traffic.php index.html videos/index.html privacy/index.html ca-analytics.js sitemap.xml assets/personal-v2/styles.css assets/personal-v2/app.js assets/personal-v2/cinematic.css; do test -s "$f"; done
+for f in two-eras/index.html traffic.php index.html videos/index.html privacy/index.html ca-analytics.js sitemap.xml assets/personal-v2/styles.css assets/personal-v2/app.js assets/personal-v2/cinematic.css assets/personal-v2/coastal-header.webp; do test -s "$f"; done
 for f in hero.jpg story.jpg featured.mp4 featured-poster.jpg tiktok-1.jpg tiktok-2.jpg tiktok-3.jpg stroll.webp two-eras-collection.webp two-eras-logo.webp two-eras-vintage.webp; do test -s "$stage/assets/personal-v2/$f"; done
 mkdir -p "$personal/two-eras" "$backup" "$personal/assets/personal-v2" "$personal/videos" "$personal/privacy"
 for f in two-eras/index.html traffic.php index.html videos/index.html privacy/index.html ca-analytics.js sitemap.xml; do
@@ -18,7 +18,8 @@ for f in two-eras/index.html traffic.php index.html videos/index.html privacy/in
 done
 if [ -d "$personal/assets/personal-v2" ]; then cp -a "$personal/assets/personal-v2" "$backup/"; fi
 cp -a "$stage/assets/personal-v2/." "$personal/assets/personal-v2/"
-cp assets/personal-v2/{styles.css,app.js,cinematic.css} "$personal/assets/personal-v2/"
+cp assets/personal-v2/{styles.css,app.js,cinematic.css,coastal-header.webp} "$personal/assets/personal-v2/"
+cmp assets/personal-v2/coastal-header.webp "$personal/assets/personal-v2/coastal-header.webp"
 for f in two-eras/index.html traffic.php ca-analytics.js privacy/index.html videos/index.html sitemap.xml index.html; do
  cp "$f" "$personal/$f.tmp-$stamp"
  mv "$personal/$f.tmp-$stamp" "$personal/$f"
