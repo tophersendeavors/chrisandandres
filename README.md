@@ -111,7 +111,7 @@ The GitHub default branch is `main`. A GitHub commit alone does **not** run the 
 2. In cPanel, open **Git™ Version Control** and the repository at `/home/soluykqf/repositories/chrisandandres`.
 3. Choose **Update from Remote** to pull the current `main` branch.
 4. Confirm the HEAD commit is the intended commit.
-5. Choose **Deploy HEAD Commit**. The tasks in `.cpanel.yml` run `deploy-two-sites.sh`, which checks both document roots, backs up existing relevant public files, publishes Vegan Life Together at `/home/soluykqf/veganlifetogether.com`, then publishes the personal site and legacy redirects at `/home/soluykqf/chrisandandres.com`.
+5. Choose **Deploy HEAD Commit**. The active `.cpanel.yml` runs `deploy-vegan-home.sh` to safely back up and publish `plant-based.html` as the Vegan Life Together homepage (`/home/soluykqf/veganlifetogether.com/index.html`), then runs the existing `deploy-personal.sh` for the Chris & Andrés personal site. Other vegan-site files are not changed by the homepage-only task; use the appropriate reviewed deployment for changes outside that scope.
 6. Open the live page with a fresh reload and verify the changed content and any relevant dynamic feature.
 
 The deployment script copies files into the domain document root; it does not deploy Supabase schema/functions or n8n workflows. Those backend components are managed in their respective services.

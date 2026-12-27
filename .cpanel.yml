@@ -1,4 +1,5 @@
 ---
 deployment:
   tasks:
+    - /bin/bash deploy-vegan-home.sh
     - /bin/bash deploy-personal.sh
