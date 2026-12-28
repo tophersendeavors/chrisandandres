@@ -14,8 +14,54 @@ function finishKit(int $code, array $data): void {
     exit;
 }
 function kitResult(string $id, string $status): void {
-    $key = $status === 'ACCEPTED' ? 'result' : 'error';
-    finishKit(200, ['results' => [['toolCallId' => $id, $key => $status]]]);
+    global $lang;
+    $ok = $status === 'ACCEPTED';
+    $es = ($lang ?? '') === 'es';
+    $spoken = $ok
+        ? ($es ? 'He solicitado el envío del kit de prensa.' : 'I’ve submitted the media kit for sending.')
+        : ($es ? 'No pude confirmar el envío. Puedes pedir el kit en partnerships arroba chrisandandres punto com.'
+               : 'I couldn’t confirm the email went out. You can request the kit at partnerships at chrisandandres dot com.');
+    $item = ['toolCallId'=>$id, 'name'=>'send_partnership_kit', 'message'=>[
+        'type'=>$ok ? 'request-complete' : 'request-failed', 'role'=>'assistant', 'content'=>$spoken
+    ]];
+    $item[$ok ? 'result' : 'error'] = $status;
+    finishKit(200, ['results' => [$item]]);
+}
+// Require an affirmative reply to an actual matching readback, independently of
+// the model's confirmed flag. Inspect only the current request, never store speech.
+function confirmedKitAddress(array $msg, string $email): bool {
+    $live = $msg['artifact'] ?? $msg['call']['artifact'] ?? [];
+    $turns = $live['messagesOpenAIFormatted'] ?? $live['messages'] ?? $msg['chat']['messages'] ?? [];
+    if (!is_array($turns)) return false;
+    $dialog = [];
+    foreach ($turns as $turn) {
+        $who = $turn['role'] ?? '';
+        if (!in_array($who, ['user','assistant','bot'], true)) continue;
+        $line = $turn['content'] ?? $turn['message'] ?? '';
+        if (!is_string($line) || trim($line) === '') continue;
+        $dialog[] = [$who === 'user' ? 'user' : 'assistant', trim($line)];
+    }
+    if (isset($msg['chat']) && empty($msg['call'])) {
+        $input = $msg['chat']['input'] ?? null;
+        if (is_array($input)) {
+            $last = end($input);
+            $input = ($last['role'] ?? '') === 'user' ? ($last['content'] ?? null) : null;
+        }
+        if (is_string($input) && trim($input) !== '' && end($dialog) !== ['user', trim($input)]) {
+            $dialog[] = ['user', trim($input)];
+        }
+    }
+    $reply = array_pop($dialog);
+    $readback = array_pop($dialog);
+    if (($reply[0] ?? '') !== 'user' || ($readback[0] ?? '') !== 'assistant') return false;
+    if (strlen($reply[1]) > 120) return false;
+    $yes = preg_replace('/[.,!?¡¿:;\s]+/u', ' ', str_replace(["'", "’"], '', $reply[1]));
+    if (!preg_match('/^(?:(?:yes|yeah|yep|correct|thats correct|thats right|that is correct|that is right|exactly|confirmed|please send it|send it|s[ií]|correct[oa]|es correct[oa]|exacto|as[ií] es|confirmo|est[aá] bien|env[ií]alo|m[aá]ndalo) ?){1,3}(?:please|por favor|thanks|thank you|gracias)?$/iuD', trim($yes))) return false;
+    $line = strtolower($readback[1]);
+    $line = preg_replace(['/\s+(?:at|arroba)\s+/','/\s+(?:dot|punto)\s+/','/\s+(?:plus|más)\s+/','/\s*(@)\s*/u'], ['@','.','+','$1'], $line);
+    // Extract exactly one address, so an address suffix or a list can never qualify.
+    preg_match_all('/[a-z0-9_+%\-][a-z0-9_+.%\-]*@[a-z0-9.\-]+[.][a-z]{2,63}/', $line, $found);
+    return $found[0] === [strtolower($email)];
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
@@ -60,6 +106,7 @@ if (!is_string($to) || strlen($to) > 254 ||
     !preg_match('/^[a-zA-Z0-9_+.%-]+@[A-Za-z0-9.-]+[.][a-zA-Z]{2,63}$/D', $to) ||
     !filter_var($to, FILTER_VALIDATE_EMAIL) || $to[0] === '-') kitResult($id, 'INVALID_ADDRESS');
 if (!in_array($lang, ['en','es'], true)) kitResult($id, 'INVALID_LANGUAGE');
+if (!confirmedKitAddress($msg, $to)) kitResult($id, 'CONFIRMATION_REQUIRED');
 $filename = 'Chris-Andres-Media-Kit-' . strtoupper($lang) . '.pdf';
 if (@file_get_contents(__DIR__ . '/' . $filename, false, null, 0, 5) !== '%PDF-') kitResult($id, 'KIT_UNAVAILABLE');
 $page = 'https://chrisandandres.com/work-with-us/';
