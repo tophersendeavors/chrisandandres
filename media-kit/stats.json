@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "start": "2026-12-01",
+  "end": "2026-12-30",
+  "networks": [
+    {
+      "id": "ig",
+      "views": {
+        "value": 739968,
+        "through": "2026-12-28"
+      },
+      "followers": {
+        "value": 5796,
+        "through": "2026-12-28"
+      }
+    },
+    {
+      "id": "fb",
+      "views": {
+        "value": 487228,
+        "through": "2026-12-29"
+      },
+      "followers": {
+        "value": 2495,
+        "through": "2026-12-28"
+      }
+    },
+    {
+      "id": "tt",
+      "views": {
+        "value": 188669,
+        "through": "2026-12-28"
+      },
+      "followers": {
+        "value": 1659,
+        "through": "2026-12-28"
+      }
+    }
+  ],
+  "interactions": {
+    "value": 26738,
+    "through": "2026-12-30"
+  },
+  "geo": [
+    {
+      "code": "US",
+      "share": 4141
+    },
+    {
+      "code": "IN",
+      "share": 476
+    },
+    {
+      "code": "GB",
+      "share": 447
+    },
+    {
+      "code": "DE",
+      "share": 438
+    },
+    {
+      "code": "PH",
+      "share": 438
+    }
+  ],
+  "features": [
+    {
+      "code": "DhJyNWkSdV2",
+      "asOf": "2026-12-30",
+      "views": 191918,
+      "shares": 1670
+    },
+    {
+      "code": "DhWMo-gSBY3",
+      "asOf": "2026-12-30",
+      "views": 124601,
+      "shares": 261
+    },
+    {
+      "code": "DhQthkwyR1o",
+      "asOf": "2026-12-30",
+      "views": 47419,
+      "shares": 207
+    }
+  ]
+}
