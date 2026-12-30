@@ -13,8 +13,11 @@ grep -Fq 'Vegan Life Together' plant-based.html
 image=assets/images/amalfi-sunset-spaghetti.png
 test -s "$image"
 image_target="$vegan/$image"
+hero=assets/images/chris-and-andres-mountains.webp
+test -s "$hero"
+hero_target="$vegan/$hero"
 
-if cmp -s plant-based.html "$target" && cmp -s "$image" "$image_target"; then
+if cmp -s plant-based.html "$target" && cmp -s "$image" "$image_target" && cmp -s "$hero" "$hero_target"; then
   echo "Vegan Life Together homepage already current."
   exit 0
 fi
@@ -25,9 +28,17 @@ backup="$(mktemp -d "$backup_root/homepage-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
 cp -p "$target" "$backup/index.html"
 mkdir -p "$vegan/assets/images"
 if test -f "$image_target"; then cp -p "$image_target" "$backup/amalfi-sunset-spaghetti.png"; fi
+if test -f "$hero_target"; then cp -p "$hero_target" "$backup/${hero##*/}"; fi
 image_tmp="$(mktemp "$vegan/assets/images/.amalfi-sunset-spaghetti.XXXXXX")"
+tmp=
+hero_tmp=
+trap 'rm -f "$tmp" "$image_tmp" "$hero_tmp"' EXIT
+hero_tmp="$(mktemp "$vegan/assets/images/.chris-and-andres-mountains.XXXXXX")"
 tmp="$(mktemp "$vegan/.index.html.XXXXXX")"
-trap 'rm -f "$tmp" "$image_tmp"' EXIT
+cp -p "$hero" "$hero_tmp"
+cmp "$hero" "$hero_tmp"
+mv -f "$hero_tmp" "$hero_target"
+cmp "$hero" "$hero_target"
 cp -p "$image" "$image_tmp"
 cmp "$image" "$image_tmp"
 mv -f "$image_tmp" "$image_target"
