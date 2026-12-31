@@ -602,10 +602,11 @@ newsletterForm.addEventListener('submit',async event=>{
   submitButton.disabled=true;
   status.textContent='Joining…';
   try{
-    const response=await fetch('https://topherai.app.n8n.cloud/webhook/chrisandandres-subscribe',{
+    const response=await fetch('https://wvhnfnmndtnkjrhxfqbf.supabase.co/functions/v1/chrisandandres-newsletter',{
       method:'POST',
       headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
       body:new URLSearchParams({
+        action:'subscribe',
         email:document.getElementById('newsletterEmail').value.trim(),
         language:document.documentElement.lang==='es'?'es':'en'
       })

@@ -59,10 +59,10 @@ The database stores the corresponding public URL on the meal as `image_url`.
 
 ## Newsletter
 
-- The public form in `plant-based.html` sends signups to the n8n `chrisandandres-subscribe` webhook. The workflow records subscribers in the dedicated `chrisandandres_subscribers` table.
+- The public forms in `plant-based.html` and `index.html` submit directly to the Supabase Edge Function `chrisandandres-newsletter`. It uses the existing subscriber RPC to record opt-in, language and consent in `chrisandandres_subscribers`, independently of n8n. The source is `supabase/functions/chrisandandres-newsletter/index.ts`.
 - `newsletter-admin.html` uses Supabase Auth and owner-restricted data policies. Campaign records live in `chrisandandres_newsletter_campaigns`.
 - The owner-authenticated n8n `chrisandandres-newsletter-send` workflow sends campaigns through the configured Resend credential to subscribed recipients. The newsletter studio shows the audience count and asks for confirmation before a send.
-- The unsubscribe flow uses a subscriber-specific token and marks the subscriber unsubscribed. Sending workflows must target subscribed records only.
+- `unsubscribe.html` calls the same Edge Function with the subscriber-specific token and marks the subscriber unsubscribed. No subscriber data or service-role credentials are exposed in the browser. Both owned domains (including www) are allowed; the function is intentionally public for opt-in and validates unsubscribe tokens. Sending workflows must target subscribed records only.
 
 Subscriber and campaign data are separate from the meal-plan records. Newsletter signup is opt-in; do not import or send to people who have not subscribed.
 
@@ -71,7 +71,7 @@ Subscriber and campaign data are separate from the meal-plan records. Newsletter
 | Service | What it does |
 | --- | --- |
 | Supabase project `wvhnfnmndtnkjrhxfqbf` | Auth, Postgres tables, Edge Function, RPC, and public meal-photo storage |
-| n8n | AI meal generation, meal-photo generation, newsletter signup, campaign sending, and unsubscribe workflows |
+| n8n | AI meal generation, meal-photo generation, and newsletter campaign sending |
 | OpenAI credential in n8n | Generates recipe-specific meal photos |
 | Resend credential in n8n | Sends newsletter campaigns |
 | cPanel Git Version Control | Pulls the GitHub repository and runs `.cpanel.yml` to deploy site files |
@@ -80,8 +80,9 @@ Active production webhook paths used by the site:
 
 - `/webhook/chrisandandres-meal-plan-ai`
 - `/webhook/chrisandandres-meal-image`
-- `/webhook/chrisandandres-subscribe`
 - `/webhook/chrisandandres-newsletter-send`
+
+Public newsletter signup and unsubscribe endpoint (not n8n): `https://wvhnfnmndtnkjrhxfqbf.supabase.co/functions/v1/chrisandandres-newsletter`.
 
 The site contains a Supabase **publishable** client key so browser code can use Supabase Auth and the public RPC. Publishable keys are designed for client use and do not replace database policies. Service-role keys, Resend credentials, and other private secrets belong only in Supabase Edge Function secrets or n8n credentials/variables. **Never commit private keys, access tokens, or credentials to this repository.**
 
@@ -118,7 +119,7 @@ The deployment script copies files into the domain document root; it does not de
 
 ## Backend change management
 
-This repository contains the browser-side source and cPanel deployment script. Supabase Edge Function source/schema policies and n8n workflow definitions/credentials are managed in Supabase and n8n, respectively; they are not bundled as a reproducible infrastructure project in this repository. When changing backend behavior, document and deploy that backend change in its service as well as updating any affected site code. Keep secrets out of GitHub.
+This repository contains the browser-side source and cPanel deployment script. The public newsletter Edge Function source is included here for maintenance. Other Supabase Edge Functions/schema policies and n8n workflows are managed in their respective services; this is not a complete infrastructure project. When changing backend behavior, document and deploy that backend change in its service as well as updating any affected site code. Keep secrets out of GitHub.
 
 ## Troubleshooting
 
